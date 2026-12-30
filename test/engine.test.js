@@ -1,55 +1,47 @@
 const test = require('node:test'), assert = require('node:assert'), E = require('../engine.js');
-const DAYS = +process.env.DAYS || 200;
-const puzzles = [], ms = [];
-for (let d = 1; d <= DAYS; d++) { const t = performance.now(); puzzles.push(E.daily(d)); ms.push(performance.now() - t); }
+const DAYS = +process.env.DAYS || 365, all = [];
+let slow = 0;
+for (let d = 1; d <= DAYS; d++) for (let l = 0; l < 3; l++) { const t = performance.now(); all.push(E.make('d' + d, l)); slow = Math.max(slow, performance.now() - t); }
 
-test('jeder Tag ist lösbar und das Maximum wird mit genau erlaubten Zügen erreicht', () => {
-  for (const p of puzzles) {
-    let gone = 0, sum = 0;
-    assert.ok(p.path.length <= E.MOVES);
-    for (const id of p.path) {
-      assert.equal(E.blockers(p.sticks, id, gone).length, 0);
-      gone |= 1 << id; sum += p.sticks[id].v;
+// Bewusst zweite, unabhängige Umsetzung der Regeln
+function brute(p) {
+  const out = [], n = p.n, all = [...Array(n).keys()];
+  for (let m = 0; m < 2 ** n; m++) {
+    const lies = all.map(i => Math.floor(m / 2 ** i) % 2 === 1);
+    if (lies.filter(Boolean).length !== p.lie) continue;
+    for (const t of all) {
+      if (!lies[t]) continue;
+      const inG = g => all.filter(i => Math.floor(p.groups[g] / 2 ** i) % 2 === 1);
+      const T = { me: (s, i) => i !== t, was: s => s.a === t, not: s => s.a !== t, duo: s => [s.a, s.b].includes(t), lie: s => lies[s.a], hon: s => !lies[s.a],
+        xor: s => lies[s.a] !== lies[s.b], both: s => lies[s.a] && lies[s.b], any: s => lies[s.a] || lies[s.b], grp: s => inG(s.a).includes(t), cnt: s => inG(s.a).filter(i => lies[i]).length === s.b };
+      if (p.says.every((s, i) => T[s.k](s, i) === !lies[i])) out.push({ lies, t });
     }
-    assert.equal(sum, p.best);
+  }
+  return out;
+}
+test('jedes Rätsel hat genau eine Lösung', () => {
+  for (const p of all) { const s = brute(p); assert.equal(s.length, 1); assert.equal(s[0].t, p.t); s[0].lies.forEach((x, i) => assert.equal(x, E.answer(p)[i] > 1)); }
+});
+test('Lösungsweg ist korrekt, vollständig und verliert nie die wahre Lösung', () => {
+  for (const p of all) {
+    const steps = E.explain(p), end = steps.at(-1).to;
+    for (const s of steps) { assert.equal(p.l & ~s.to.may, 0); assert.equal(s.to.must & ~p.l, 0); assert.ok(s.to.T >> p.t & 1); }
+    assert.equal(end.must, p.l); assert.equal(end.may, p.l); assert.equal(end.T, 1 << p.t);
   }
 });
-
-test('Löser findet dasselbe Maximum wie vollständiges Durchprobieren', () => {
-  for (const p of puzzles.slice(0, 40)) {
-    let level = new Map([[0, 0]]);
-    for (let m = 0; m < E.MOVES; m++) {
-      const next = new Map();
-      for (const [g, s] of level) for (const st of p.sticks)
-        if (!(g >> st.id & 1) && !(st.above & ~g)) next.set(g | 1 << st.id, s + st.v);
-      level = next;
-    }
-    assert.equal(Math.max(...level.values()), p.best);
+test('Tipps helfen von jedem richtigen Zwischenstand aus weiter', () => {
+  for (const p of all.slice(0, 300)) for (let k = 0; k < 6; k++) {
+    const a = E.answer(p), m = a.map((x, i) => (i * 7 + k * 5) % 3 ? 0 : x);
+    if (m.some(x => !x)) assert.ok(E.hint(p, m));
+    const h = E.hint(p, m); // baut nur auf den Markierungen auf
+    if (h) m.forEach((x, i) => { if (!x) { assert.ok(h.from.may >> i & 1); assert.ok(!(h.from.must >> i & 1)); assert.ok(h.from.T >> i & 1 || m.includes(3)); } });
+    { const z = a.map(x => x === 3 ? 2 : x); assert.ok(E.hint(p, z)); }
   }
 });
-
-test('oben/unten stimmt mit der gezeichneten Lage überein und ist gut sichtbar', () => {
-  for (const p of puzzles) for (const a of p.sticks) for (const b of p.sticks) {
-    if (b.id <= a.id) continue;
-    const c = E.cross(a, b);
-    assert.equal(!!c, !!(a.above >> b.id & 1));
-    if (c) assert.ok(c.sin >= 0.34);
-  }
-});
-
-test('gleicher Tag = gleicher Stapel, verschiedene Tage = verschiedene Stapel', () => {
-  assert.deepEqual(E.daily(7), puzzles[6]);
-  assert.equal(new Set(puzzles.map(p => JSON.stringify(p.sticks))).size, DAYS);
-  assert.equal(E.dayNo(new Date(2026, 11, 30, 23, 59)), 1);
-  assert.equal(E.dayNo(new Date(2026, 11, 31, 0, 0)), 2);
-  assert.equal(E.dayNo(new Date(2027, 6, 1)), 184);
-});
-
-test('Tempo und Balance (Ausgabe)', () => {
-  ms.sort((a, b) => a - b);
-  const g = puzzles.map(p => E.greedy(p.sticks) / p.best);
-  const with20 = puzzles.filter(p => p.path.some(i => p.sticks[i].v === 20)).length;
-  console.log({ median: ms[DAYS >> 1], p99: ms[Math.floor(DAYS * .99)], max: ms.at(-1), greedyAvg: g.reduce((a, b) => a + b) / DAYS,
-    best: [Math.min(...puzzles.map(p => p.best)), Math.max(...puzzles.map(p => p.best))], with20: with20 / DAYS });
-  assert.ok(ms.at(-1) < 5000);
+test('Schwierigkeit steigt, gleicher Tag bleibt gleich', () => {
+  const w = [0, 1, 2].map(l => all.filter(p => p.level === l)).map(x => x.reduce((a, p) => a + p.grade.work, 0) / x.length);
+  console.log({ gedankenschritte: w, langsamstes_ms: slow });
+  assert.ok(w[0] < w[1] && w[1] < w[2]); assert.ok(slow < 2000);
+  assert.deepEqual(E.make('d5', 2), all[14]);
+  assert.equal(new Set(all.map(p => JSON.stringify([p.kids, p.says]))).size, all.length);
 });

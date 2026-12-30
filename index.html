@@ -2,287 +2,305 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<title>Wackel</title>
-<meta name="claude:search" content="Wackel is a daily puzzle version of Mikado, the pick-up sticks childhood game. Everyone gets the same pile each day and has ten moves to pull free sticks and score as many points as possible; pulling a covered stick wobbles and costs a move. Bright yellow table with lacquered sticks, streaks, statistics, a shareable result, a best-solution replay and practice piles. German and English.">
-<meta name="description" content="Das tägliche Mikado: ein Stapel, zehn Züge, so viele Punkte wie möglich.">
-<meta name="theme-color" content="#ffc61a">
+<title>Keksdieb</title>
+<meta name="claude:search" content="Keksdieb (Cookie Thief) is a daily logic deduction game based on the nursery rhyme about who stole the cookie from the cookie jar. Children each make a statement, a known number of them lie, and the player marks who is honest, who lies and who took the cookie. Three puzzles a day from easy to hard, with explained solutions, hints, streaks and a shareable result. Pink kitchen look with cartoon children. A knights-and-knaves, whodunit style puzzle in German and English.">
+<meta name="description" content="Wer hat den Keks aus der Dose geklaut? Drei Logikrätsel am Tag. Manche Kinder lügen.">
+<meta name="theme-color" content="#ff8fb8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffc61a'/%3E%3Cg stroke-width='5' stroke-linecap='round'%3E%3Cpath d='M6 9l20 14' stroke='%23d92b1f'/%3E%3Cpath d='M9 26L22 6' stroke='%231a4fd6'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23d98b3f' stroke='%233b1420' stroke-width='2.5'/%3E%3Cg fill='%233b1420'%3E%3Ccircle cx='11' cy='11' r='2.6'/%3E%3Ccircle cx='20' cy='13' r='2.6'/%3E%3Ccircle cx='14' cy='21' r='2.6'/%3E%3C/g%3E%3C/svg%3E">
 <style>
-@font-face{font-family:Dela;src:url(fonts/dela.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Chango;src:url(fonts/chango.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Rubik;src:url(fonts/rubik.woff2) format("woff2");font-weight:300 900;font-display:swap}
-:root{--bg:#ffc61a;--ink:#1c1710;--deep:#f0a800;--paper:#fff8e2;--red:#d92b1f}
+:root{--bg:#ff8fb8;--deep:#f56a9d;--ink:#3b1420;--paper:#fff;--blue:#1f55d8;--red:#c9241c}
 *{box-sizing:border-box;min-width:0}
-html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.4 Rubik,system-ui,sans-serif;color-scheme:light;overflow-x:clip}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:500 16px/1.35 Rubik,system-ui,sans-serif;color-scheme:light;overflow-x:clip}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;min-height:44px;touch-action:manipulation}
-:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-h1,h2,.big{font-family:Dela,Rubik,sans-serif;font-weight:400;line-height:1.05;margin:0}
-main{height:100%;min-height:560px;max-width:620px;margin:auto;padding:8px 16px 14px;display:grid;grid-template:"head" auto "tally" auto "board" minmax(220px,1fr) "panel" auto/minmax(0,1fr);gap:6px}
-header{grid-area:head;display:flex;align-items:center;gap:2px}
-h1{font-size:28px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+h1,h2,.big{font-family:Chango,Rubik,sans-serif;font-weight:400;line-height:1.1;margin:0}
+main{max-width:1080px;margin:auto;padding:8px 14px 0}
+header{display:flex;align-items:center}
+h1{font-size:27px}
 #day{margin:4px auto 0 8px;font-weight:600;font-size:15px}
-header button{min-width:44px;padding:0 6px;font-size:15px;font-weight:600;border-radius:10px}
+header button{padding:0 7px;font-weight:600;font-size:15px;border-radius:10px}
 header button:hover{background:var(--deep)}
-#tally{grid-area:tally;display:flex;align-items:center;justify-content:space-between;gap:12px}
-#tally .big{font-size:26px;white-space:nowrap}
-#tally small{font:600 15px Rubik,sans-serif}
-#pips{display:flex;gap:5px}
-#pips i{width:11px;height:32px;border-radius:6px;background:var(--deep);border:2px solid transparent}
-#pips i.v{border-color:var(--ink)}
-#pips i.x{background:none;border:0;position:relative}
-#pips i.x::before,#pips i.x::after{content:"";position:absolute;left:4px;top:5px;width:4px;height:22px;border-radius:2px;background:var(--red);transform:rotate(28deg)}
-#pips i.x::after{transform:rotate(-28deg)}
-#board{grid-area:board;width:100%;height:100%;display:block;touch-action:none;cursor:pointer;user-select:none;-webkit-user-select:none;overflow:visible;border-radius:16px}
-#panel{grid-area:panel;position:relative;z-index:1}
-.keys{display:flex;justify-content:space-between;gap:8px;list-style:none;margin:0 0 8px;padding:0}
-.keys li{flex:1;display:flex;flex-direction:column;align-items:center;font-weight:700;line-height:1.2}
-.keys svg{width:100%;height:16px;display:block}
-#msg{margin:0 0 8px;min-height:2.8em;display:flex;align-items:center;justify-content:center;text-align:center;text-wrap:balance}
-.go{width:100%;min-height:54px;padding:8px 16px;background:var(--ink);color:#fff;border-radius:14px;font-weight:700;font-size:18px}
-.go:hover{background:#000}
+#tabs{display:flex;gap:6px;margin:4px 0 8px}
+#tabs button{flex:1;padding:5px 4px;border-radius:12px;background:var(--deep);font-weight:600;line-height:1.15;font-size:15px}
+#tabs button[aria-pressed=true]{background:var(--ink);color:#fff}
+#tabs span{display:flex;justify-content:center;gap:3px;height:15px;margin-top:3px}
+.ck{width:15px;height:15px}
+#top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+#rule{margin:0;font-size:18px;line-height:1.25;font-weight:600;text-wrap:balance}
+#jar{width:62px;height:68px;flex:none}
+#kids{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.kid{display:grid;grid-template-columns:58px minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:6px;text-align:left;background:var(--paper);border-radius:16px;padding:8px 8px 10px;align-content:start;min-height:122px;user-select:none;-webkit-user-select:none}
+.kid svg{width:58px;height:58px;grid-row:1}
+.kid .who{align-self:center;font-weight:700;font-size:17px;line-height:1.2}
+.kid small{display:block;font-size:14px;font-weight:600;margin-top:2px;opacity:.75}
+.kid q{grid-column:1/-1;margin-top:5px;quotes:none;font-size:15.5px;line-height:1.28;hyphens:manual}
+.kid.m1{background:#cfe0ff}.kid.m1 small{color:var(--blue);opacity:1}
+.kid.m2{background:#ffd5cd}.kid.m2 small{color:var(--red);opacity:1}
+.kid.m3{background:var(--ink);color:#fff}.kid.m3 small{color:#ffb9d2;opacity:1}
+.kid:disabled{cursor:default}
+#bar{position:sticky;bottom:0;background:var(--bg);padding:8px 0 max(12px,env(safe-area-inset-bottom));margin-top:4px}
+#msg{display:flex;align-items:flex-start;gap:6px;margin:0 0 8px;background:var(--paper);border-radius:14px;padding:4px 4px 4px 14px;max-height:34vh;overflow:auto}
+#txt{flex:1;padding:8px 0}#shut{min-width:44px;font-size:24px;line-height:1}
+#home{display:block;margin:10px auto 0}
+.go{width:100%;min-height:52px;padding:8px 14px;background:var(--ink);color:#fff;border-radius:14px;font-weight:700;font-size:17px}
+.go:hover{background:#230a12}
 .go:disabled{background:var(--deep);color:var(--ink);cursor:default}
-.two{display:flex;gap:8px;margin-top:8px}
-.two button{flex:1;border:2px solid var(--ink);border-radius:14px;font-weight:600;padding:6px 8px;line-height:1.2}
-.two button:hover{background:var(--deep)}
-#res{text-align:center}
-#res .big{font-size:52px}
-#res h2{font-size:22px}
-#res p{margin:4px 0 10px}
-#next{margin:10px 0 0!important;font-variant-numeric:tabular-nums}
-#next button{text-decoration:underline;font-weight:700}
+.line{border:2px solid var(--ink);border-radius:14px;font-weight:600;padding:6px 14px;line-height:1.2}
+.line:hover{background:var(--deep)}.line:disabled{opacity:.5;cursor:default}
+.acts{display:flex;gap:8px}.acts .line{flex:none}.acts.even>*{flex:1}
+#res{text-align:center;padding:14px 0 28px}
+#res .big{font-size:30px}
+#res p{margin:6px 0 12px}
+#res .acts{max-width:560px;margin:0 auto 8px}
+#res .cookies{display:flex;justify-content:center;gap:6px;margin:0 0 8px}#res .cookies .ck{width:40px;height:40px}
+details{background:var(--paper);border-radius:16px;text-align:left;max-width:720px;margin:12px auto 0;padding:0 16px}
+summary{padding:13px 0;font-weight:700;cursor:pointer}
+details ol{margin:0;padding:0 0 16px 22px}details li{margin-bottom:8px}
+#next{font-variant-numeric:tabular-nums}
 [hidden]{display:none!important}
-dialog{border:0;border-radius:20px;background:var(--paper);color:var(--ink);padding:22px;width:min(420px,calc(100% - 32px));max-height:calc(100% - 32px);overflow:auto}
-dialog::backdrop{background:#1c1710b0}
-dialog h2{font-size:26px;margin-bottom:14px}
-dialog ul.rules{padding-left:20px;margin:0 0 18px}
-dialog .rules li{margin-bottom:8px}
-dialog .two{margin-top:8px}
-dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 18px;text-align:center}
+dialog{border:0;border-radius:20px;background:var(--paper);color:var(--ink);padding:22px;width:min(430px,calc(100% - 28px));max-height:calc(100% - 28px);overflow:auto}
+dialog::backdrop{background:#3b1420b8}
+dialog h2{font-size:25px;margin-bottom:12px}
+dialog ul{margin:0 0 16px;padding-left:20px}dialog li{margin-bottom:8px}
+dialog .acts{margin-top:8px}
+.three{display:flex;justify-content:space-around;margin-bottom:14px;text-align:center;font-weight:700}.three svg{width:74px;height:74px;display:block}
+dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 8px;margin:0 0 18px;text-align:center}
 dl div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
-dd{margin:0;font:400 23px Dela,sans-serif;white-space:nowrap}
-dt{font-size:14px;line-height:1.2}
-.row{display:grid;grid-template-columns:76px minmax(0,1fr);align-items:center;gap:8px;margin-bottom:5px;font-size:15px}
-.row b{display:block;min-width:28px;width:max-content;padding:2px 8px;background:#1a4fd6;color:#fff;border-radius:6px;text-align:right;box-sizing:border-box}
-#hist{margin-bottom:18px}
-@media(min-width:820px){
- main{max-width:1080px;grid-template:"board head" 1fr "board tally" auto "board panel" 1fr/minmax(0,1.5fr) minmax(300px,1fr);column-gap:44px;row-gap:26px;padding:24px}
- header{align-self:end}h1{font-size:44px}#day{margin-top:14px;font-size:17px}
+dd{margin:0;font:400 28px Chango,sans-serif}dt{font-size:15px}
+.shake{animation:sh .4s}@keyframes sh{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+@media(prefers-reduced-motion:reduce){.shake{animation:none}}
+@media(min-width:760px){
+ main{padding:18px 24px 0}h1{font-size:40px}#day{font-size:17px;margin-top:12px}
+ #tabs{max-width:520px}#rule{font-size:22px}#jar{width:92px;height:100px;margin-top:-34px}
+ #kids{gap:12px;grid-template-columns:repeat(var(--cols),minmax(0,1fr))}
+ .kid{grid-template-columns:84px minmax(0,1fr);padding:14px;min-height:178px}.kid svg{width:84px;height:84px}.kid .who{font-size:19px}.kid q{font-size:17px;margin-top:8px}
+ #bar .acts{max-width:560px;margin:auto}#msg{max-width:720px;margin-inline:auto}
 }
-@media(max-height:640px) and (max-width:819px){#msg{min-height:0}#res .big{font-size:36px}}
 </style>
 </head>
 <body>
 <main>
-  <header><h1>Wackel</h1><span id="day"></span>
-    <button id="bStats"></button><button id="bHelp"></button></header>
-  <div id="tally"><div class="big"><span id="score">0</span> <small id="pts"></small></div><div id="pips" role="img"></div></div>
-  <svg id="board" viewBox="0 0 1000 1060" tabindex="0" role="application"></svg>
-  <section id="panel">
-    <div id="play"><ul class="keys"></ul><p id="msg" role="status"></p><button id="pull" class="go"></button></div>
-    <div id="res" hidden></div>
-  </section>
+  <header><h1 id="name">Keksdieb</h1><span id="day"></span><button id="bStats"></button><button id="bHelp"></button></header>
+  <div id="tabs"></div>
+  <div id="top"><p id="rule"></p><svg id="jar" viewBox="0 0 92 100" role="img"></svg></div>
+  <div id="kids"></div>
+  <button id="home" class="line" hidden></button>
+  <div id="bar"><div id="msg" hidden><span id="txt" role="status"></span><button id="shut" aria-label="×">×</button></div><div class="acts"><button id="tip" class="line"></button><button id="check" class="go"></button></div></div>
+  <section id="res" hidden></section>
 </main>
-<dialog id="dHelp"></dialog>
-<dialog id="dStats"></dialog>
+<dialog id="dHelp"></dialog><dialog id="dStats"></dialog>
 <script src="engine.js"></script>
 <script>
 {
-const E = Engine, $ = id => document.getElementById(id), KEY = 'wackel.v1';
-const KIND = {
-  20: { c: '#1c1710', b: '#fff', e: '⚫' }, 10: { c: '#1a4fd6', b: '#fff', e: '🔵' }, 5: { c: '#d92b1f', b: '#fff', e: '🔴' },
-  3: { c: '#118a4a', b: '#fff', e: '🟢' }, 2: { c: '#fffdf4', b: '#1c1710', e: '⚪' }
-};
+const E = Engine, $ = id => document.getElementById(id), KEY = 'keksdieb.v1', LIVES = 3;
+const and = (a, w) => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ` ${w} ` + a.at(-1);
 const T = {
   de: {
-    stats: 'Statistik', help: 'Regeln', pts: 'Punkte', practice: 'Übung', close: 'Alles klar',
-    board: 'Stapel aus Stäbchen. Mit den Pfeiltasten wählen, mit Enter ziehen.',
-    first: 'Tippe ein Stäbchen an, auf dem kein anderes liegt.', pick: 'Wähle ein Stäbchen',
-    pull: v => `Ziehen für ${v} Punkte`, left: n => n === 1 ? 'Letzter Zug. Welches Stäbchen lohnt sich noch?' : `Sauber gezogen. Noch ${n} Züge.`,
-    wob: n => 'Gewackelt! Da lag noch etwas drauf. ' + (n === 1 ? 'Noch ein Zug.' : `Noch ${n} Züge.`),
-    moves: n => `${n} von 10 Zügen verbraucht`,
-    rank: ['Erdbeben', 'Leichtes Zittern', 'Ruhige Hand', 'Fast perfekt', 'Perfekt gezogen'],
-    of: (s, b, p) => `${s} von ${b} möglichen Punkten`, streak: n => n === 1 ? '' : ` · ${n} Tage in Folge`,
-    share: 'Ergebnis teilen', copied: 'Kopiert. Jetzt einfügen und angeben.', manual: 'Zum Kopieren markieren:',
-    show: 'Beste Lösung', train: 'Übungsstapel', again: 'Noch ein Stapel', back: 'Zum Tagesstapel',
-    next: t => `Nächster Stapel in ${t}`, fresh: 'Der neue Stapel ist da. Jetzt spielen', demo: (a, b) => `Beste Lösung: Zug ${a}, ${b} Punkte`,
-    played: 'Gespielt', avg: 'Schnitt', run: 'Serie', max: 'Längste Serie',
-    rules: ['Jeden Tag ein Stapel, für alle derselbe.', 'Du hast zehn Züge. Hol so viele Punkte wie möglich.',
-      'Ziehen kannst du nur, was frei liegt. Liegt noch etwas darauf, wackelt es und der Zug ist weg.',
-      'Du kannst in Ruhe auswählen. Erst der Knopf zieht.', 'Wertvolle Stäbchen liegen oft tief. Lohnt sich das Freilegen?']
+    name: 'Keksdieb', stats: 'Statistik', help: 'Regeln', practice: 'Übung', close: 'Alles klar', other: 'Play in English',
+    lv: ['Krümel', 'Keks', 'Ganze Dose'], mark: ['unklar', 'ehrlich', 'lügt', 'war’s!'],
+    rule: n => `Genau ${n} lügen. Eins davon hat den Keks geklaut.`, jar: n => `${n} von 3 Keksen übrig`,
+    say: {
+      me: () => 'Wer, ich? Niemals!', was: a => `${a} war’s!`, not: a => `${a} war’s nicht.`, duo: (a, b) => `Es war ${a} oder ${b}.`,
+      lie: a => `${a} lügt.`, hon: a => `${a} ist ehrlich.`, xor: (a, b) => `Von ${a} und ${b} lügt genau eins.`,
+      both: (a, b) => `${a} und ${b} lügen beide.`, any: (a, b) => `${a} oder ${b} lügt, vielleicht auch beide.`,
+      grp: g => `Es war jemand mit ${g}.`, cnt: (g, n) => n === 1 ? `Von denen mit ${g} lügt genau eins.` : `Von denen mit ${g} lügen genau ${n}.`
+    }, grp: ['Brille', 'Mütze'],
+    open: n => n === 1 ? 'Noch 1 Kind offen' : `Noch ${n} Kinder offen`, who: 'Und wer war’s?', count: (a, b) => `${a} statt ${b} Lügner markiert`, check: 'Auflösen',
+    tip: 'Tipp', wrong: 'Das geht noch nicht auf. Ein Keks weg.', look: a => `Schau dir ${a} noch mal an. Da stimmt deine Markierung nicht.`, ok: 'Bis hierhin stimmt alles.',
+    src: (c, p, nm) => c < p.n ? `Aussage von ${nm(c)}` : c === p.n ? `genau ${p.lie} lügen` : 'wer’s war, lügt',
+    lies: a => a.length > 1 ? `${and(a, 'und')} lügen` : `${a[0]} lügt`, hons: a => a.length > 1 ? `${and(a, 'und')} sind ehrlich` : `${a[0]} ist ehrlich`,
+    was: a => `${a} war’s`, nots: a => a.length > 1 ? `${and(a, 'und')} waren’s nicht` : `${a[0]} war’s nicht`,
+    let: x => `Angenommen, ${x}.`, then: 'Dann:', clash: s => `Das passt nicht zu: ${s}.`, so: x => `Also: ${x}.`,
+    win: ['', 'Gerade noch erwischt!', 'Gut kombiniert!', 'Meisterhaft!'], lose: 'Der Keks ist weg', guilty: a => `${a} hat den Keks geklaut.`,
+    why: 'So kommt man drauf', go: n => `Weiter: ${n}`, share: 'Ergebnis teilen', copied: 'Kopiert. Jetzt einfügen und angeben.', manual: 'Zum Kopieren markieren:',
+    train: 'Weiter üben', again: 'Noch eine Dose', back: 'Zum Tagesrätsel', next: x => `Neue Kekse in ${x}`, fresh: 'Neue Kekse sind da. Jetzt spielen',
+    total: (a, s) => `Heute ${a} von 9 Keksen in ${s}`, st: ['Tage gespielt', 'Kekse pro Tag', 'Tage in Folge', 'Längste Serie'],
+    rules: ['Jemand hat den Keks aus der Dose geklaut. Jedes Kind sagt etwas dazu.', 'Wer ehrlich ist, sagt die Wahrheit. Wer lügt, dessen Satz ist falsch.', 'Wie viele lügen, steht oben. Wer’s war, lügt immer.', 'Tippe ein Kind mehrmals an, um es zu markieren:', 'Du hast drei Kekse. Eine falsche Auflösung oder ein Tipp kostet einen.']
   },
   en: {
-    stats: 'Stats', help: 'Rules', pts: 'points', practice: 'Practice', close: 'Got it',
-    board: 'Pile of sticks. Choose with the arrow keys, pull with Enter.',
-    first: 'Tap a stick that has no other stick on top of it.', pick: 'Choose a stick',
-    pull: v => `Pull for ${v} points`, left: n => n === 1 ? 'Last move. Which stick is still worth it?' : `Clean pull. ${n} moves left.`,
-    wob: n => 'It wobbled! Something was on top. ' + (n === 1 ? 'One move left.' : `${n} moves left.`),
-    moves: n => `${n} of 10 moves used`,
-    rank: ['Earthquake', 'Slight tremble', 'Steady hand', 'Almost perfect', 'Perfect pull'],
-    of: (s, b) => `${s} of ${b} possible points`, streak: n => n === 1 ? '' : ` · ${n} days in a row`,
-    share: 'Share result', copied: 'Copied. Paste it and show off.', manual: 'Select to copy:',
-    show: 'Best solution', train: 'Practice pile', again: 'Another pile', back: 'Back to today',
-    next: t => `Next pile in ${t}`, fresh: 'The new pile is here. Play now', demo: (a, b) => `Best solution: move ${a}, ${b} points`,
-    played: 'Played', avg: 'Average', run: 'Streak', max: 'Best streak',
-    rules: ['One pile a day, the same for everyone.', 'You have ten moves. Score as many points as you can.',
-      'You can only pull a stick that lies free. If something is on top, it wobbles and the move is lost.',
-      'Take your time choosing. Only the button pulls.', 'Valuable sticks often lie deep. Is it worth digging?']
+    name: 'Cookie Thief', stats: 'Stats', help: 'Rules', practice: 'Practice', close: 'Got it', other: 'Auf Deutsch spielen',
+    lv: ['Crumb', 'Cookie', 'Whole jar'], mark: ['unsure', 'honest', 'lies', 'did it!'],
+    rule: n => `Exactly ${n} are lying. One of them stole the cookie.`, jar: n => `${n} of 3 cookies left`,
+    say: {
+      me: () => 'Who, me? Couldn’t be!', was: a => `It was ${a}!`, not: a => `It wasn’t ${a}.`, duo: (a, b) => `It was ${a} or ${b}.`,
+      lie: a => `${a} is lying.`, hon: a => `${a} is honest.`, xor: (a, b) => `Exactly one of ${a} and ${b} is lying.`,
+      both: (a, b) => `${a} and ${b} are both lying.`, any: (a, b) => `${a} or ${b} is lying, maybe both.`,
+      grp: g => `It was someone with ${g}.`, cnt: (g, n) => `Exactly ${n} of those with ${g} ${n === 1 ? 'is' : 'are'} lying.`
+    }, grp: ['glasses', 'a hat'],
+    open: n => n === 1 ? '1 child left to mark' : `${n} children left to mark`, who: 'And who did it?', count: (a, b) => `${a} liars marked, not ${b}`, check: 'Solve it',
+    tip: 'Hint', wrong: 'That doesn’t add up yet. One cookie gone.', look: a => `Take another look at ${a}. Your mark is wrong there.`, ok: 'Everything is right so far.',
+    src: (c, p, nm) => c < p.n ? `what ${nm(c)} says` : c === p.n ? `exactly ${p.lie} are lying` : 'the thief lies',
+    lies: a => a.length > 1 ? `${and(a, 'and')} are lying` : `${a[0]} is lying`, hons: a => a.length > 1 ? `${and(a, 'and')} are honest` : `${a[0]} is honest`,
+    was: a => `${a} did it`, nots: a => `${and(a, 'and')} didn’t do it`,
+    let: x => `Suppose ${x}.`, then: 'Then:', clash: s => `That contradicts: ${s}.`, so: x => `So: ${x}.`,
+    win: ['', 'Just in time!', 'Well reasoned!', 'Masterful!'], lose: 'The cookie is gone', guilty: a => `${a} stole the cookie.`,
+    why: 'How to work it out', go: n => `Next: ${n}`, share: 'Share result', copied: 'Copied. Paste it and show off.', manual: 'Select to copy:',
+    train: 'Keep practising', again: 'Another jar', back: 'Back to today', next: x => `New cookies in ${x}`, fresh: 'New cookies are here. Play now',
+    total: (a, s) => `Today ${a} of 9 cookies in ${s}`, st: ['Days played', 'Cookies per day', 'Current streak', 'Best streak'],
+    rules: ['Someone stole the cookie from the cookie jar. Every child has something to say.', 'Honest children tell the truth. If a child lies, the sentence is false.', 'The number of liars is shown at the top. The thief always lies.', 'Tap a child repeatedly to mark it:', 'You have three cookies. A wrong solution or a hint costs one.']
   }
 };
 
-let mem = { stats: { played: 0, sum: 0, streak: 0, max: 0, last: 0, hist: [0, 0, 0, 0, 0] } };
+/* ---------- Bilder ---------- */
+const INK = '#3b1420';
+// Haut, Haar, Frisur, Pulli
+const LOOK = [['#f6c9a4', '#7a3b1d', 3, '#ffb703'], ['#f9d5b5', '#e2a23b', 0, '#1f55d8'], ['#d99b6c', '#24130f', 5, '#e8452c'], ['#8d5a3b', '#1d100c', 2, '#19a7a0'],
+  ['#fbdcc3', '#d5592a', 5, '#7b4bd1'], ['#c98a5b', '#3a1a10', 1, '#ff6f3c'], ['#6f4329', '#160b08', 0, '#ffc93c'], ['#fbd9bd', '#f0c35b', 1, '#e8452c'],
+  ['#f3c39d', '#4b2414', 4, '#19a7a0'], ['#a9714a', '#20110c', 2, '#1f55d8'], ['#fce0ca', '#b9b2c9', 4, '#ff6f3c'], ['#f5cba6', '#5b2f18', 0, '#2f9e63']];
+function face(look, glasses, hat, m) {
+  const [skin, hair, style, shirt] = LOOK[look], o = `stroke="${INK}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"`;
+  const back = [
+    '', `<path d="M20 48Q18 14 50 14T80 48V80Q72 86 64 78H36Q28 86 20 80Z" fill="${hair}" ${o}/>`,
+    `<path d="M18 52a11 11 0 0 1 1-20a13 13 0 0 1 17-16a16 16 0 0 1 28 0a13 13 0 0 1 17 16a11 11 0 0 1 1 20Z" fill="${hair}" ${o}/>`,
+    `<g fill="${hair}" ${o}><ellipse cx="15" cy="52" rx="9" ry="15"/><ellipse cx="85" cy="52" rx="9" ry="15"/></g>`,
+    hat ? '' : `<circle cx="50" cy="12" r="10" fill="${hair}" ${o}/>`, ''][style];
+  const front = style === 5 ? 'M23 42L20 24L33 28L36 13L48 24L60 11L65 26L79 21L77 42Q64 32 50 34T23 42Z'
+    : style === 0 ? 'M23 44Q20 15 52 16Q82 18 77 44Q70 40 67 31Q45 38 34 31Q31 39 23 44Z' : 'M23 46Q20 16 50 16T77 46Q66 42 54 27Q42 42 23 46Z';
+  const cap = hat ? `<path d="M22 36Q22 8 50 8T78 36Z" fill="${shirt}" ${o}/><path d="M50 9V33M36 13L33 33M64 13L67 33" stroke="${INK}" stroke-opacity=".3" stroke-width="3"/><rect x="18" y="30" width="64" height="11" rx="5.5" fill="#fff" ${o}/><circle cx="50" cy="7" r="6" fill="#fff" ${o}/>` : '';
+  const brow = m >= 2 ? 'M33 43L44 46M67 43L56 46' : 'M34 43Q39 40 44 43M56 43Q61 40 66 43';
+  return `<svg viewBox="0 0 100 100" aria-hidden="true">${back}
+    <path d="M18 101Q20 80 50 80T82 101Z" fill="${shirt}" ${o}/><path d="M42 72h16v10q-8 7-16 0z" fill="${skin}"/>
+    <circle cx="22" cy="54" r="6" fill="${skin}" ${o}/><circle cx="78" cy="54" r="6" fill="${skin}" ${o}/>
+    <path d="M23 46Q23 22 50 22T77 46Q78 80 50 80T23 46Z" fill="${skin}" ${o}/><path d="M66 27Q80 34 76 56Q72 80 50 80Q70 70 66 27Z" fill="${INK}" opacity=".1"/>
+    <path d="${front}" fill="${hair}" ${o}/>
+    ${m === 3 ? `<path d="M22 47Q36 41 50 48Q64 41 78 47V58Q66 66 50 57Q34 66 22 58Z" fill="${INK}"/><g fill="#fff"><circle cx="39" cy="53" r="5.5"/><circle cx="61" cy="53" r="5.5"/></g>` : ''}
+    ${hat ? '' : `<path d="${brow}" fill="none" stroke="${INK}" stroke-width="3" stroke-linecap="round"/>`}
+    <g fill="${INK}"><circle cx="${m >= 2 ? 42 : 39}" cy="53" r="3.6"/><circle cx="${m >= 2 ? 64 : 61}" cy="53" r="3.6"/></g>
+    ${glasses ? `<g fill="#fff" fill-opacity=".35" stroke="${m === 3 ? '#ffb9d2' : INK}" stroke-width="3.4"><circle cx="38.5" cy="53" r="10"/><circle cx="61.5" cy="53" r="10"/><path d="M48.5 52h3M28 51l-6-1M72 51l6-1" fill="none"/></g>` : ''}
+    ${m >= 2 ? `<path d="M48 57L88 61Q93 66 87 68L48 65Z" fill="${skin}" ${o}/>` : `<path d="M50 57q4 5-1 6" fill="none" ${o}/>`}
+    ${m === 1 ? `<path d="M39 67Q50 79 61 67Z" fill="#fff" ${o}/>` : m === 2 ? `<path d="M41 73q5-4 9 0t9 0" fill="none" ${o}/>` : m === 3 ? `<path d="M40 71q10 6 18 0" fill="none" ${o}/><g fill="#d98b3f"><circle cx="36" cy="73" r="2.4"/><circle cx="44" cy="78" r="2"/><circle cx="60" cy="77" r="2.4"/></g>` : `<path d="M43 71h14" ${o}/>`}
+    ${cap}</svg>`;
+}
+const cookie = (x, y, r) => `<g transform="translate(${x} ${y}) scale(${r / 14})"><circle r="14" fill="#d98b3f" stroke="${INK}" stroke-width="2.5"/><path d="M-9 6A11 11 0 0 0 10 4A14 14 0 0 1-9 6Z" fill="${INK}" opacity=".18"/><g fill="${INK}"><circle cx="-5" cy="-5" r="2.7"/><circle cx="5" cy="-3" r="2.7"/><circle cx="-2" cy="5" r="2.7"/></g></g>`;
+const ck = on => `<svg class="ck" viewBox="-16 -16 32 32" aria-hidden="true">${on ? cookie(0, 0, 14) : '<circle r="12" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="5 4.4" opacity=".6"/>'}</svg>`;
+const cks = n => [0, 1, 2].map(i => ck(i < n)).join('');
+const jar = n => `${[[31, 74], [58, 75], [44, 53]].slice(0, n).map(c => cookie(c[0], c[1], 14)).join('')}
+  <path d="M20 26H72Q86 38 86 58V80Q86 96 70 96H22Q6 96 6 80V58Q6 38 20 26Z" fill="#fff" fill-opacity=".35" stroke="${INK}" stroke-width="4"/>
+  <path d="M16 78V58Q17 46 25 38" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+  <rect x="13" y="13" width="66" height="14" rx="6" fill="#1f55d8" stroke="${INK}" stroke-width="4"/><circle cx="46" cy="8" r="6" fill="#1f55d8" stroke="${INK}" stroke-width="4"/>`;
+
+/* ---------- Zustand ---------- */
+const blank = () => ({ marks: [], lives: LIVES, over: 0, sec: 0 }); // over: 1 gelöst, 2 verloren
+let mem = { stats: { played: 0, sum: 0, streak: 0, max: 0, last: 0 } };
 try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.stats) mem = s; } catch {}
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify(mem)); } catch {} };
-let L = mem.lang || (/^de/i.test(navigator.language) ? 'de' : 'en'), t = T[L];
-// log: Zug für Zug, id = gezogen, -1-id = gewackelt
-let g = null, sel = null, demo = 0, note = '';
-const calm = matchMedia('(prefers-reduced-motion:reduce)');
-
+let L = mem.lang || (/^de/i.test(navigator.language) ? 'de' : 'en'), t = T[L], g = null, note = '', keep = false; // keep: Tipp bleibt beim Markieren stehen
+const save = () => { if (g && g.mode === 'd') mem.daily = { no: g.no, lvl: g.lvl, rounds: g.rounds }; try { localStorage.setItem(KEY, JSON.stringify(mem)); } catch {} };
 const today = () => E.dayNo(new Date());
-const gone = () => g.log.reduce((m, x) => x >= 0 ? m | 1 << x : m, 0);
-const score = () => g.log.reduce((s, x) => x >= 0 ? s + g.p.sticks[x].v : s, 0);
-const done = () => g.log.length >= E.MOVES;
-const pct = () => Math.floor(score() * 100 / g.p.best);
-const tier = p => p >= 100 ? 4 : p >= 90 ? 3 : p >= 75 ? 2 : p >= 50 ? 1 : 0;
+const P = () => g.puz[g.lvl] ||= E.make(g.mode + g.no, g.lvl), R = () => g.rounds[g.lvl];
+const nm = i => E.NAMES[P().kids[i]];
+const time = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+const total = k => g.rounds.reduce((a, r) => a + (k === 'sec' ? r.sec : r.over === 1 ? r.lives : 0), 0);
+const allDone = () => g.rounds.every(r => r.over);
 
-function body(v, half) {
-  const k = KIND[v], h = half, r = 11;
-  const shape = `M${-h} 0L${-h + 26} ${-r}H${h - 26}L${h} 0L${h - 26} ${r}H${-h + 26}Z`;
-  let marks = '';
-  if (v === 20) for (let x = -h + 44; x < h - 44; x += 34) marks += `M${x} ${r}l14 ${-2 * r}h9l-14 ${2 * r}z`;
-  else for (let i = 0; i < { 10: 4, 5: 3, 3: 2, 2: 1 }[v]; i++) for (const s of [-1, 1]) marks += `M${s * (h - 42 - i * 22) - 5} ${-r}h10v${2 * r}h-10z`;
-  return { shape, html: `<path d="${shape}" fill="${k.c}"/><path d="${marks}" fill="${k.b}"/>` +
-    `<path d="M${-h + 30} -5H${h - 30}" stroke="#fff" stroke-opacity="${v === 2 ? 0 : .38}" stroke-width="3"/>` +
-    `<path d="${shape}" fill="none" stroke="#1c1710" stroke-width="3.5" stroke-linejoin="round"/>` };
+function say(p, i) {
+  const s = p.says[i];
+  if (s.k === 'grp') return t.say.grp(t.grp[s.a]);
+  if (s.k === 'cnt') return t.say.cnt(t.grp[s.a], s.b);
+  return t.say[s.k](nm(s.a ?? 0), nm(s.b ?? 0));
+}
+const list = m => P().kids.map((_, i) => i).filter(i => m >> i & 1).map(nm);
+function diff(a, b) {
+  const lies = b.must & ~a.must, hon = a.may & ~b.may, one = E.bits(b.T) === 1 && E.bits(a.T) > 1, out = a.T & ~b.T & b.may;
+  return [lies && t.lies(list(lies)), hon && t.hons(list(hon)), one ? t.was(list(b.T)[0]) : out && t.nots(list(out))].filter(Boolean).join(', ');
+}
+function stepText(s) {
+  const p = P(), src = c => t.src(c, p, nm), cap = x => x[0].toUpperCase() + x.slice(1);
+  if (s.kind === 'fact') { const d = diff(s.from, s.to); return d && `${cap(src(s.c))}. ${t.so(d)}`; }
+  const n = nm(s.who), end = s.as === 'lie' ? t.hons([n]) : s.as === 'hon' ? t.lies([n]) : t.nots([n]);
+  const chain = s.chain.map(x => [diff(x.from, x.to), src(x.c)]).filter(x => x[0]).map(x => `${x[0]} (${x[1]})`);
+  return [t.let(s.as === 'lie' ? t.lies([n]) : s.as === 'hon' ? t.hons([n]) : t.was(n)), chain.length && `${t.then} ${chain.join('; ')}.`, t.clash(src(s.conflict)), t.so(end)].filter(Boolean).join(' ');
 }
 
-function drawBoard(mask) {
-  const all = g.p.sticks, xs = all.flatMap(s => [s.x1, s.x2]), ys = all.flatMap(s => [s.y1, s.y2]), pad = 28;
-  const x0 = Math.min(...xs) - pad, y0 = Math.min(...ys) - pad;
-  $('board').setAttribute('viewBox', [x0, y0, Math.max(...xs) + pad - x0, Math.max(...ys) + pad + 8 - y0].join(' '));
-  $('board').innerHTML = g.p.sticks.filter(s => !(mask >> s.id & 1)).map(s => {
-    const c = (s.x2 - s.x1) / E.LEN, n = (s.y2 - s.y1) / E.LEN, x = (s.x1 + s.x2) / 2, y = (s.y1 + s.y2) / 2;
-    const b = body(s.v, E.LEN / 2), m = (dx, dy) => `matrix(${c} ${n} ${-n} ${c} ${x + dx} ${y + dy})`;
-    return `<g data-id="${s.id}"><g transform="${m(7, 12)}"><g class="mv"><path d="${b.shape}" fill="#5a3200" fill-opacity=".34"/></g></g>` +
-      `<g transform="${m(0, 0)}"><g class="mv"><path class="halo" d="${b.shape}" fill="none" stroke="#fff" stroke-width="26" stroke-linejoin="round" opacity="0"/>${b.html}</g></g></g>`;
-  }).join('');
-  mark();
-}
-const node = id => $('board').querySelector(`[data-id="${id}"]`);
-function mark() {
-  for (const n of $('board').querySelectorAll('[data-id]')) n.querySelector('.halo').setAttribute('opacity', +n.dataset.id === sel ? 1 : 0);
-}
-function move(id, frames, ms) {
-  const n = node(id);
-  if (!n || calm.matches || !n.animate) return Promise.resolve();
-  return Promise.all([...n.querySelectorAll('.mv')].map(e => e.animate(frames, { duration: ms, easing: 'ease-in-out' }).finished)).catch(() => {});
-}
-const slide = async id => {
-  const n = node(id), s = g.p.sticks[id];
-  if (!n) return;
-  n.removeAttribute('data-id'); n.dataset.out = 1;
-  const dir = s.x1 + s.x2 > 1000 === s.x2 > s.x1 ? 1 : -1; // zur näheren Seite hinaus
-  if (!calm.matches && n.animate) await Promise.all([...n.querySelectorAll('.mv')].map(e =>
-    e.animate([{ transform: 'none', opacity: 1 }, { opacity: 1, offset: .6 }, { transform: `translateX(${dir * 620}px)`, opacity: 0 }], { duration: 380, easing: 'ease-in', fill: 'forwards' }).finished)).catch(() => {});
-  n.remove();
-};
-const shake = (id, a) => move(id, [0, a, -a, a * .7, -a * .7, a * .3, 0].map(d => ({ transform: `rotate(${d}deg)` })), 480);
-
+/* ---------- Anzeige ---------- */
 function ui() {
-  const over = done(), used = g.log.length;
+  const p = P(), r = R(), marks = r.over ? E.answer(p) : p.kids.map((_, i) => r.marks[i] || 0);
   document.documentElement.lang = L;
-  $('bStats').textContent = t.stats; $('bHelp').textContent = t.help; $('pts').textContent = t.pts;
+  $('name').textContent = t.name; $('bStats').textContent = t.stats; $('bHelp').textContent = t.help;
   $('day').textContent = g.mode === 'd' ? '#' + g.no : t.practice;
-  $('board').setAttribute('aria-label', t.board);
-  $('score').textContent = score();
-  $('pips').setAttribute('aria-label', t.moves(used));
-  $('pips').innerHTML = Array.from({ length: E.MOVES }, (_, i) => {
-    const x = g.log[i];
-    return x === undefined ? '<i></i>' : x < 0 ? '<i class="x"></i>' : `<i class="v" style="background:${KIND[g.p.sticks[x].v].c}"></i>`;
-  }).join('');
-  $('play').hidden = over; $('res').hidden = !over;
-  if (!over) {
-    $('msg').textContent = note || (used ? t.left(E.MOVES - used) : t.first);
-    $('pull').disabled = sel === null;
-    $('pull').textContent = sel === null ? t.pick : t.pull(g.p.sticks[sel].v);
-  } else result();
+  $('tabs').innerHTML = t.lv.map((n, i) => `<button data-l="${i}" aria-pressed="${i === g.lvl}">${n}<span>${cks(g.rounds[i].over === 2 ? 0 : g.rounds[i].lives)}</span></button>`).join('');
+  $('rule').textContent = t.rule(p.lie);
+  $('jar').innerHTML = jar(r.over === 2 ? 0 : r.lives); $('jar').setAttribute('aria-label', t.jar(r.lives));
+  $('kids').style.setProperty('--cols', p.n === 6 ? 3 : 4);
+  const has = document.activeElement?.dataset?.k;
+  $('kids').innerHTML = p.kids.map((k, i) => `<button class="kid m${marks[i]}" data-k="${i}" ${r.over ? 'disabled' : ''}>${face(k, p.groups[0] >> i & 1, p.groups[1] >> i & 1, marks[i])}<span class="who">${nm(i)}<small>${t.mark[marks[i]]}</small></span><q>${say(p, i)}</q></button>`).join('');
+  if (has !== undefined) $('kids').children[has]?.focus({ preventScroll: true });
+  $('home').hidden = g.mode === 'd' || !!r.over; $('home').textContent = t.back;
+  $('bar').hidden = !!r.over; $('res').hidden = !r.over;
+  if (r.over) return result();
+  const open = marks.filter(m => !m).length, liars = marks.filter(m => m > 1).length, ready = !open && marks.includes(3) && liars === p.lie;
+  $('check').disabled = !ready;
+  $('check').textContent = open ? t.open(open) : liars !== p.lie ? t.count(liars, p.lie) : !marks.includes(3) ? t.who : t.check;
+  $('tip').textContent = t.tip; $('tip').disabled = r.lives < 2;
+  $('msg').hidden = !note; $('txt').textContent = note;
 }
-
 function result() {
-  const p = pct(), st = mem.stats, d = g.mode === 'd';
-  $('res').innerHTML = `<div class="big">${p} %</div><h2>${t.rank[tier(p)]}</h2>
-    <p id="line" role="status">${t.of(score(), g.p.best)}${d ? t.streak(st.streak) : ''}</p>
-    ${d ? `<button class="go" id="share">${t.share}</button>` : `<button class="go" id="again">${t.again}</button>`}
-    <div class="two"><button id="show">${t.show}</button><button id="other">${d ? t.train : t.back}</button></div>
-    <p id="next"></p>`;
-  $('show').onclick = showBest;
-  $('other').onclick = d ? train : () => loadDaily();
-  if (d) $('share').onclick = share; else $('again').onclick = train;
+  const p = P(), r = R(), d = g.mode === 'd', nx = g.rounds.findIndex(x => !x.over), all = nx < 0;
+  const steps = E.explain(p).map(stepText).filter(Boolean);
+  const main = !all ? `<button class="go" id="go">${t.go(t.lv[nx])}</button>` : d ? `<button class="go" id="share">${t.share}</button><button class="line" id="train">${t.train}</button>` : `<button class="go" id="train">${t.again}</button>`;
+  $('res').innerHTML = `<div class="cookies">${cks(r.over === 1 ? r.lives : 0)}</div><div class="big">${r.over === 1 ? t.win[r.lives] : t.lose}</div>
+    <p id="line" role="status">${t.guilty(nm(p.t))}${all && d ? ' ' + t.total(total(), time(total('sec'))) + '.' : ''}</p>
+    <div class="acts even">${main}</div>${d ? '' : `<div class="acts even"><button class="line" id="back">${t.back}</button></div>`}
+    ${d ? '<p id="next"></p>' : ''}<details id="why"><summary>${t.why}</summary><ol>${steps.map(s => `<li>${s}</li>`).join('')}</ol></details>`;
+  const on = (id, f) => { if ($(id)) $(id).onclick = f; };
+  on('go', () => level(nx)); on('share', share); on('train', train); on('back', () => daily());
   tick();
 }
-
-function pick(id) {
-  if (done() || id === sel) return;
-  sel = id; mark(); ui();
-}
-
-function pull() {
-  if (sel === null || done()) return;
-  const id = sel, block = E.blockers(g.p.sticks, id, gone());
-  sel = null; mark();
-  if (block.length) {
-    g.log.push(-1 - id);
-    note = t.wob(E.MOVES - g.log.length);
-    shake(id, 2.4); block.forEach(b => shake(b.id, 4));
-    if (navigator.vibrate) try { navigator.vibrate([40, 40, 60]); } catch {}
-  } else {
-    g.log.push(id); note = '';
-    slide(id);
+function finish(over) {
+  const r = R(); r.over = over; note = '';
+  if (g.mode === 'd' && allDone() && mem.stats.last < g.no) {
+    const s = mem.stats;
+    s.streak = s.last === g.no - 1 ? s.streak + 1 : 1; s.max = Math.max(s.max, s.streak);
+    s.last = g.no; s.played++; s.sum += total();
   }
-  if (g.mode === 'd') {
-    mem.daily = { no: g.no, log: g.log };
-    const st = mem.stats;
-    if (done() && st.last < g.no) {
-      st.streak = st.last === g.no - 1 ? st.streak + 1 : 1;
-      st.max = Math.max(st.max, st.streak); st.last = g.no;
-      st.played++; st.sum += pct(); st.hist[tier(pct())]++;
-    }
-    save();
-  }
-  ui();
+  save(); ui();
+  $('res').scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
 }
+function shake() { const k = $('kids'); k.classList.remove('shake'); void k.offsetWidth; k.classList.add('shake'); }
 
-function load(mode, no, log) {
-  demo++; sel = null; note = '';
-  g = { mode, no, p: mode === 'd' ? E.daily(no) : E.practice(no), log: Array.isArray(log) ? log.slice() : [] };
-  drawBoard(gone()); ui();
+/* ---------- Aktionen ---------- */
+$('kids').onclick = e => {
+  const b = e.target.closest('.kid'), r = R();
+  if (!b || r.over) return;
+  const i = +b.dataset.k, m = ((r.marks[i] || 0) + 1) % 4;
+  if (m === 3) for (let j = 0; j < P().n; j++) if (r.marks[j] === 3) r.marks[j] = 2; // nur ein Kind war's
+  r.marks[i] = m; if (!keep) note = ''; save(); ui();
+};
+$('check').onclick = () => {
+  const p = P(), r = R();
+  if (E.answer(p).every((a, i) => a === r.marks[i])) return finish(1);
+  r.lives--; shake();
+  if (!r.lives) return finish(2);
+  note = t.wrong; keep = false; save(); ui();
+};
+$('tip').onclick = () => {
+  const p = P(), r = R(), a = E.answer(p), m = a.map((_, i) => r.marks[i] || 0);
+  if (r.lives < 2) return;
+  r.lives--;
+  const bad = m.findIndex((x, i) => x && (x === 1) !== (a[i] === 1) || x === 3 && a[i] !== 3);
+  const h = bad < 0 && E.hint(p, m, r.T);
+  if (h) r.T = h.to.T;
+  keep = true;
+  note = bad >= 0 ? t.look(nm(bad)) : h ? stepText(h) : t.ok;
+  save(); ui();
+};
+$('shut').onclick = () => { note = ''; ui(); };
+$('home').onclick = () => daily();
+$('tabs').onclick = e => { const b = e.target.closest('button'); if (b) level(+b.dataset.l); };
+function level(l) { g.lvl = l; note = ''; save(); ui(); scrollTo(0, 0); }
+function load(mode, no, d) {
+  const ok = d && Array.isArray(d.rounds) && d.rounds.length === 3;
+  g = { mode, no, lvl: ok ? d.lvl | 0 : 0, rounds: ok ? d.rounds : [blank(), blank(), blank()], puz: [] };
+  note = ''; ui();
 }
-function loadDaily(extra) {
-  const no = today(), s = mem.daily && mem.daily.no === no ? mem.daily.log : extra;
-  load('d', no, s);
-}
-const train = () => load('p', Math.floor(Math.random() * 1e9), []);
-
-async function showBest() {
-  const run = ++demo, wait = ms => new Promise(r => setTimeout(r, ms));
-  drawBoard(0);
-  let sum = 0, k = 0;
-  $('line').textContent = t.demo(0, 0);
-  await wait(700);
-  for (const id of g.p.path) {
-    if (run !== demo) return;
-    sel = id; mark(); await wait(450);
-    if (run !== demo) return;
-    sel = null; sum += g.p.sticks[id].v; $('line').textContent = t.demo(++k, sum);
-    await slide(id); await wait(200);
-  }
-}
+const daily = extra => { const no = today(); load('d', no, mem.daily && mem.daily.no === no ? mem.daily : extra); scrollTo(0, 0); };
+const train = () => { const l = g.mode === 'p' ? g.lvl : 2; load('p', Math.floor(Math.random() * 1e9)); level(l); };
 
 async function share() {
-  const row = g.log.map(x => x < 0 ? '💥' : KIND[g.p.sticks[x].v].e).join('');
-  // Der Link kommt erst dazu, wenn das Spiel auf einer eigenen Adresse läuft
-  const own = self === top && location.protocol === 'https:' ? '\n' + location.origin + location.pathname : '';
-  const text = `Wackel #${g.no}\n${score()}/${g.p.best} (${pct()} %)\n${row}${own}`;
+  const own = self === top && location.protocol === 'https:' ? '\n' + location.origin + location.pathname : ''; // Link erst auf eigener Adresse
+  const text = `${t.name} #${g.no}\n${g.rounds.map((r, i) => { const n = r.over === 1 ? r.lives : 0; return '🍪'.repeat(n) + '⬜'.repeat(3 - n) + ' ' + t.lv[i]; }).join('\n')}\n⏱ ${time(total('sec'))}${own}`;
   if (own && navigator.share && matchMedia('(pointer:coarse)').matches) {
     try { await navigator.share({ text }); return; } catch (e) { if (e.name === 'AbortError') return; }
   }
@@ -290,70 +308,39 @@ async function share() {
   try { await navigator.clipboard.writeText(text); line.textContent = t.copied; }
   catch { line.style.whiteSpace = 'pre-line'; line.style.userSelect = 'text'; line.textContent = t.manual + '\n' + text; }
 }
-
-function tick() {
-  if (!g || g.mode !== 'd') return;
-  const now = new Date(), fresh = today() !== g.no;
-  if (fresh && !g.log.length) return loadDaily();
-  const el = $('next');
-  if (!done() || !el) return;
-  if (fresh) {
-    if (!el.firstElementChild) { el.innerHTML = `<button id="new">${t.fresh}</button>`; $('new').onclick = () => loadDaily(); }
-    return;
-  }
+function tick(step) {
+  if (!g) return;
+  if (step && !document.hidden && !R().over && !document.querySelector('dialog[open]')) { R().sec++; if (R().sec % 5 === 0) save(); }
+  if (g.mode !== 'd') return;
+  const now = new Date(), fresh = today() !== g.no, el = $('next');
+  if (fresh && g.rounds.every(r => !r.over && r.lives === LIVES && !r.marks.some(Boolean))) return daily();
+  if (!el) return;
+  if (fresh) { if (!el.firstElementChild) { el.innerHTML = `<button class="line" id="new">${t.fresh}</button>`; $('new').onclick = () => daily(); } return; }
   const s = Math.max(0, Math.round((new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1) - now) / 1000));
   el.textContent = t.next([s / 3600, s / 60 % 60, s % 60].map(x => String(Math.floor(x)).padStart(2, '0')).join(':'));
 }
-
-const keyList = () => '<ul class="keys">' + keyItems() + '</ul>';
-const keyItems = () => [20, 10, 5, 3, 2].map(v => `<li><svg viewBox="-135 -16 270 32" aria-hidden="true">${body(v, 130).html}</svg>${v}</li>`).join('');
 function help() {
-  $('dHelp').innerHTML = `<h2>${t.help}</h2><ul class="rules">${t.rules.map(r => `<li>${r}</li>`).join('')}</ul>${keyList()}<form method="dialog"><button class="go">${t.close}</button></form><div class="two"><button id="lang" lang="${L === 'de' ? 'en' : 'de'}">${L === 'de' ? 'Play in English' : 'Auf Deutsch spielen'}</button></div>`;
+  const li = t.rules.map(r => `<li>${r}</li>`);
+  $('dHelp').innerHTML = `<h2>${t.help}</h2><ul>${li.slice(0, 4).join('')}</ul><div class="three">${[1, 2, 3].map(m => `<span>${face(1, 0, 0, m)}${t.mark[m]}</span>`).join('')}</div><ul>${li[4]}</ul>
+    <form method="dialog"><button class="go">${t.close}</button></form><div class="acts even"><button id="lang" class="line" lang="${L === 'de' ? 'en' : 'de'}">${t.other}</button></div>`;
   $('lang').onclick = () => { L = L === 'de' ? 'en' : 'de'; t = T[L]; mem.lang = L; note = ''; save(); ui(); help(); };
   if (!$('dHelp').open) $('dHelp').showModal();
 }
-function stats() {
-  const s = mem.stats, m = Math.max(1, ...s.hist), alive = s.last >= today() - 1 ? s.streak : 0;
-  const cells = [[t.played, s.played], [t.avg, s.played ? Math.round(s.sum / s.played) + ' %' : '–'], [t.run, alive], [t.max, s.max]];
-  $('dStats').innerHTML = `<h2>${t.stats}</h2><dl>${cells.map(c => `<div><dt>${c[0]}</dt><dd>${c[1]}</dd></div>`).join('')}</dl>
-    <div id="hist">${['100 %', '90–99 %', '75–89 %', '50–74 %', '0–49 %'].map((n, i) => `<div class="row"><span>${n}</span><div><b style="width:${s.hist[4 - i] / m * 100}%">${s.hist[4 - i]}</b></div></div>`).join('')}</div>
-    <form method="dialog"><button class="go">${t.close}</button></form>`;
-  $('dStats').showModal();
-}
-
-// Zielhilfe: nächstes Stäbchen zum Finger, an Kreuzungen gewinnt das obere
-function at(ev) {
-  const q = new DOMPoint(ev.clientX, ev.clientY).matrixTransform($('board').getScreenCTM().inverse()), m = gone();
-  let best = null, bd = 60;
-  for (const s of g.p.sticks) {
-    if (m >> s.id & 1) continue;
-    const d = Math.max(14, E.pointDist(q.x, q.y, s));
-    if (d <= bd) { bd = d; best = s.id; }
-  }
-  return best;
-}
-let down = false;
-$('board').addEventListener('mousedown', e => { e.preventDefault(); $('board').blur(); });
-$('board').addEventListener('pointerdown', e => { down = true; const id = at(e); if (id !== null) { note = ''; pick(id); } });
-$('board').addEventListener('pointermove', e => { if (down) { const id = at(e); if (id !== null) pick(id); } });
-for (const x of ['pointerup', 'pointercancel']) addEventListener(x, () => { down = false; });
-$('board').addEventListener('keydown', e => {
-  if (done()) return;
-  const m = gone(), ids = g.p.sticks.map(s => s.id).filter(i => !(m >> i & 1)).reverse();
-  const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
-  if (step) { e.preventDefault(); const i = ids.indexOf(sel); pick(ids[i < 0 ? 0 : (i + step + ids.length) % ids.length]); }
-  else if (e.key === 'Enter') { e.preventDefault(); pull(); }
-});
-$('pull').onclick = pull;
 $('bHelp').onclick = help;
-$('bStats').onclick = stats;
+$('bStats').onclick = () => {
+  const s = mem.stats, v = [s.played, s.played ? (s.sum / s.played).toLocaleString(L, { maximumFractionDigits: 1 }) : '–', s.last >= today() - 1 ? s.streak : 0, s.max];
+  $('dStats').innerHTML = `<h2>${t.stats}</h2><dl>${v.map((x, i) => `<div><dt>${t.st[i]}</dt><dd>${x}</dd></div>`).join('')}</dl><form method="dialog"><button class="go">${t.close}</button></form>`;
+  $('dStats').showModal();
+};
 for (const d of document.querySelectorAll('dialog')) d.addEventListener('click', e => { if (e.target === d) d.close(); });
-document.querySelector('#play .keys').innerHTML = keyItems();
-setInterval(tick, 1000);
+setInterval(() => tick(1), 1000);
 
 const hot = window.claude && window.claude.hot;
-if (hot && hot.snapshot) hot.snapshot(() => ({ mode: g.mode, no: g.no, log: g.log }));
-const start = d => d && d.mode === 'p' ? load('p', d.no, d.log) : loadDaily(d && d.no === today() ? d.log : []);
+if (hot && hot.snapshot) hot.snapshot(() => ({ mode: g.mode, no: g.no, lvl: g.lvl, rounds: g.rounds }));
+const start = d => {
+  if (d && d.mode === 'p') load('p', d.no, d); else daily(d && d.no === today() ? d : null);
+  if (!mem.seen) { mem.seen = 1; save(); help(); }
+};
 if (hot && hot.ready) hot.ready(start); else start(hot && hot.data);
 }
 </script>
