@@ -69,17 +69,22 @@ const one = a => a[Math.floor(rnd() * a.length)];
 const idx = P.map((_, i) => i), DAYS = 500;
 const angle = (a, b) => Math.abs(((a - b) % 360 + 540) % 360 - 180);
 
-// 1 Breitengrad: fünf Städte, rund um die Welt verteilt, Nord nach Süd
+// Städte, die (fast) jeder kennt: für Nordnung
+const KNOWN = pickSet(`Berlin,London,Paris,Madrid,Rome,Athens,Istanbul,Moscow,Stockholm,Oslo,Cairo,Nairobi,Cape Town,Casablanca,Dubai,Tehran,Mumbai,New Delhi,Bangkok,Singapore,Jakarta,Manila,Hong Kong,Shanghai,Beijing,Seoul,Tokyo,Sydney,Perth,Auckland,Honolulu,Anchorage,Vancouver,San Francisco,Los Angeles,Denver,Chicago,Miami,New York,Toronto,Mexico City,Havana,Panama City,Lima,Santiago,Buenos Aires,Rio de Janeiro,Reykjavík,Lisbon,Johannesburg,Dublin,Edinburgh,Warsaw,Kyiv,Helsinki,Naples,Boston,Seattle,Houston,New Orleans,Montreal,Osaka,Marrakesh,Tunis,Algiers,Baghdad,Ankara,Kabul,Hanoi,Bucharest,Sofia,Porto,Beirut,Tripoli,Phoenix,Atlanta,Melbourne,Brisbane,Kathmandu`);
+// Für Punktlandung: Namen, die man schon gehört hat, deren Lage aber knifflig ist
+const PINS = pickSet(`Samarkand,Tashkent,Almaty,Ulaanbaatar,Kathmandu,Dhaka,Yangon,Phnom Penh,Hanoi,Colombo,Darwin,Adelaide,Brisbane,Hobart,Wellington,Christchurch,Perth,Auckland,Vladivostok,Novosibirsk,Murmansk,Tbilisi,Yerevan,Baku,Kabul,Islamabad,Lahore,Karachi,Kolkata,Mumbai,Jakarta,Manila,Hong Kong,Seoul,Osaka,Lhasa,Denpasar,Chennai,Muscat,Sanaa,Doha,Riyadh,Tehran,Baghdad,Amman,Beirut,Ankara,Tripoli,Tunis,Algiers,Marrakesh,Dakar,Timbuktu,Khartoum,Mogadishu,Addis Ababa,Nairobi,Kampala,Kigali,Lusaka,Harare,Windhoek,Maputo,Antananarivo,Luanda,Lagos,Accra,Abidjan,Kinshasa,Johannesburg,Durban,Dar es Salaam,Mombasa,Helsinki,Riga,Kyiv,Warsaw,Bucharest,Sofia,Edinburgh,Bergen,Naples,Reykjavík,Nuuk,Halifax,Montreal,Winnipeg,Calgary,Anchorage,Seattle,Denver,Houston,New Orleans,Atlanta,Phoenix,Salt Lake City,Minneapolis,Tijuana,Havana,Caracas,Bogotá,Quito,Lima,La Paz,Manaus,Recife,Salvador,Brasília,Montevideo,Asunción,Santiago,Ushuaia,Punta Arenas`);
+function pickSet(s) { return s.split(',').filter(n => n !== 'Melbourne').map(n => { const i = P.findIndex(x => x.en === n); if (i < 0) throw Error('Ort fehlt: ' + n); return i; }); }
+// 1 Nordnung: fünf Städte, rund um die Welt verteilt, Nord nach Süd
 const lat = [], latSeen = new Set();
 while (lat.length < DAYS) {
-  const set = [one(idx)];
-  for (let k = 0; k < 60 && set.length < 5; k++) { const i = one(idx); if (set.every(j => angle(P[i].p[0], P[j].p[0]) > 18 && Math.abs(P[i].p[1] - P[j].p[1]) > 0.7 && Math.abs(P[i].p[1] - P[j].p[1]) < 13)) set.push(i); }
+  const set = [one(KNOWN)];
+  for (let k = 0; k < 60 && set.length < 5; k++) { const i = one(KNOWN); if (set.every(j => angle(P[i].p[0], P[j].p[0]) > 18 && Math.abs(P[i].p[1] - P[j].p[1]) > 0.7 && Math.abs(P[i].p[1] - P[j].p[1]) < 13)) set.push(i); }
   const key = [...set].sort().join();
-  if (set.length < 5 || latSeen.has(key) || set.filter(i => P[i].tier === 1).length < 1) continue;
+  if (set.length < 5 || latSeen.has(key)) continue;
   latSeen.add(key); lat.push(shuffle(set));
 }
-// 2 Punktlandung: seltene Orte ohne Wiederholung innerhalb eines Durchlaufs
-const pins = []; while (pins.length < DAYS) pins.push(...shuffle(idx.filter(i => P[i].tier === 2)));
+// 2 Punktlandung: kein Ort doppelt, bevor alle dran waren
+const pins = []; while (pins.length < DAYS) pins.push(...shuffle(PINS.slice()));
 
 // 3 Geradeaus: von der Küste übers offene Meer bis zum ersten Land
 const isTiny = new Set(['SAH', 'SOL', 'CYN', 'PSX', 'ESB', 'WSB']);
@@ -98,6 +103,8 @@ idx.forEach(i => { for (let w = 0; w < 36; w++) {
   if (!r || r.sea < 1800 || isTiny.has(C[r.l].a3)) continue;
   const v = [-.6, -.3, .3, .6].map(d => ray(P[i].p, b + d));
   if (v.some(x => !x || G.dist(x.q, r.q) > 260)) continue; // Streifschüsse sind unfair
+  let solid = 0; for (let k = 0; k < 200; k += 5) if (at(G.go(P[i].p, b, r.km + k)) === r.l) solid++;
+  if (solid < 20) continue; // keine schmalen Inselstreifen
   let size = 0; for (let y = -6; y <= 6; y++) for (let x = -6; x <= 6; x++) if (at([((r.q[0] + x * .25 + 540) % 360) - 180, Math.max(-89, Math.min(89, r.q[1] + y * .25))]) >= 0) size++;
   if (size < 45) continue; // keine Mini-Inseln
   rays.push({ i, b, q: r.q.map(x => +x.toFixed(2)), l: r.l, km: Math.round(r.km) });
@@ -160,6 +167,6 @@ for (let d = 0; d < DAYS; d++) {
   }
   days.push(day);
 }
-fs.writeFileSync(path.join(out, 'puzzles.json'), JSON.stringify({ countries: C.map(c => [c.de, c.en, c.a3]), places: P.map(p => [p.de, p.en, p.p[0], p.p[1], p.c]), days }));
+fs.writeFileSync(path.join(out, 'puzzles.json'), JSON.stringify({ v: 2, countries: C.map(c => [c.de, c.en, c.a3]), places: P.map(p => [p.de, p.en, p.p[0], p.p[1], p.c]), days }));
 for (const f of ['world.json', 'puzzles.json']) if (fs.existsSync(path.join(out, f))) console.log(f, fs.statSync(path.join(out, f)).size);
 for (const d of days.slice(0, 4)) console.log(d.lat.map(i => P[i].de).join(' '), '|', P[d.pin].de, '|', P[d.ray.i].de, d.ray.b, C[d.ray.l].de, d.ray.km, '|', P[d.fly.a].de, P[d.fly.b].de, d.fly.right.map(l => C[l].de).join(), 'aus', d.fly.opt.map(l => C[l].de).join(), '|', P[d.fix.t].de, d.fix.refs.map((r, i) => P[r].de + d.fix.km[i]).join());

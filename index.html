@@ -2,9 +2,9 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<title>Azimut</title>
-<meta name="claude:search" content="Azimut is a hard daily geography challenge with five mini-games on a rotatable globe: sort cities by latitude, pin a city on a map without borders, travel straight across the ocean on a compass course, pick the countries under a great-circle flight, and locate a secret place from three distances. 5000 points a day, animated answers, statistics, a shareable result and practice rounds. Vivid blue page with a white and light-blue globe. German and English.">
-<meta name="description" content="Fünf schwere Geografie-Minispiele am Tag, auf einem Globus ohne Grenzen.">
+<title>Globluff</title>
+<meta name="claude:search" content="Globluff is a hard daily geography challenge with five mini-games on a rotatable globe: pick any of them from a start screen: sort well-known cities by latitude, pin a city on a map without borders, travel straight across the ocean on a compass course, pick the countries under a great-circle flight, and locate a secret place from three distances. 5000 points a day, animated answers, statistics, a shareable result and practice rounds. Vivid blue page with a white and light-blue globe. German and English.">
+<meta name="description" content="Fünf Geografie-Minispiele am Tag. Auf der flachen Karte wirken sie leicht, auf dem Globus nicht.">
 <meta name="theme-color" content="#1140c9">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%231140c9'/%3E%3Cpath d='M22 5L18 18L8 26L13 13Z' fill='%23fff'/%3E%3Cpath d='M22 5L18 18L13 13Z' fill='%23f0127a'/%3E%3C/svg%3E">
@@ -19,12 +19,13 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;min-he
 h1,h2,.big{font-weight:850;font-stretch:118%;line-height:1.05;margin:0}
 main{min-height:max(100%,640px);max-width:640px;margin:auto;padding:6px 16px 14px;display:grid;grid-template:"head" auto "seg" auto "ask" auto "globe" minmax(225px,1fr) "panel" auto/minmax(0,1fr);gap:8px}
 header{grid-area:head;display:flex;align-items:center}
-h1{font-size:27px}#day{margin:5px auto 0 9px;font-weight:600}
+h1{font-size:27px}header h1 button{font:inherit;padding:0}header h1 button:hover{background:none}#day{margin:5px auto 0 9px;font-weight:600}
 header button{padding:0 7px;font-weight:600;border-radius:8px}header button:hover{background:var(--deep)}
 #seg{grid-area:seg;display:flex;gap:5px}
 #seg i{flex:1;height:8px;border-radius:4px;background:var(--deep);overflow:hidden}
 #seg i.now{box-shadow:0 0 0 2px #fff}#seg b{display:block;height:100%;background:var(--sun)}
 #ask{grid-area:ask}#ask h2{font-size:23px}#ask p{margin:4px 0 0;text-wrap:pretty}
+#head2{display:flex;align-items:center}#up{width:44px;margin-left:-12px;border-radius:10px}#up:hover{background:var(--deep)}#up svg{width:22px;display:block;margin:auto}
 #globe{grid-area:globe;position:relative;touch-action:none;cursor:grab;border-radius:12px;user-select:none;-webkit-user-select:none}
 #globe:active{cursor:grabbing}
 canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;border-radius:12px}
@@ -53,6 +54,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;bord
 .note{margin:0 0 8px;font-size:15px;color:#d5defb}
 .course{display:flex;align-items:center;gap:14px;margin-bottom:8px}.course svg{width:84px;height:84px;flex:none}.course p{margin:0}.course b{font-size:22px;font-weight:850}
 .end .big{font-size:44px;color:var(--sun)}
+.end small{display:block;font-size:14px;font-weight:500;line-height:1.25;color:#d5defb}.end .rows .play{font-weight:750;color:var(--sun);font-size:15px}.end .rows .open{grid-template-columns:minmax(0,1fr) auto;padding-block:6px}
 .end h2{font-size:22px;margin:2px 0 8px}
 .end .rows button{min-height:44px;display:grid;grid-template-columns:minmax(0,1fr) 84px 48px;gap:10px}.end .rows b{text-align:right;font-variant-numeric:tabular-nums}
 .bar{height:8px;border-radius:4px;background:var(--bg);overflow:hidden}.bar i{display:block;height:100%;background:var(--sun)}
@@ -68,17 +70,19 @@ dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0
 dl div{display:flex;flex-direction:column-reverse;justify-content:flex-end}dd{margin:0;font-weight:850;font-size:23px}dt{font-size:14px;line-height:1.2}
 .av{display:grid;grid-template-columns:112px minmax(0,1fr) 40px;gap:10px;align-items:center;margin-bottom:8px;font-size:15px}.av .bar{background:#d9e1f9}.av .bar i{background:var(--hot)}.av b{text-align:right}
 #avs{margin-bottom:18px}
+@media(max-width:859px){main.home{min-height:100%;grid-template-rows:auto auto auto minmax(170px,1fr) auto}.home .rows{gap:4px}.home .rows .open{padding-block:4px}}
+.home #zoom{display:none}
 @media(min-width:860px){
  main{max-width:1240px;height:100%;min-height:680px;padding:20px 32px;column-gap:48px;row-gap:14px;grid-template:"globe head" auto "globe seg" auto "globe ask" auto "globe panel" 1fr/minmax(0,1.6fr) minmax(360px,1fr)}
- h1{font-size:38px}#day{margin-top:11px}#ask h2{font-size:32px;margin-top:14px}#ask p{font-size:18px}
+ h1{font-size:38px}#day{margin-top:11px}#ask h2{font-size:32px}#ask p{font-size:18px}
 }
 </style>
 </head>
 <body>
 <main>
-  <header><h1>Azimut</h1><span id="day"></span><button id="bStats"></button><button id="bHelp"></button></header>
+  <header><h1><button id="logo">Globluff</button></h1><span id="day"></span><button id="bStats"></button><button id="bHelp"></button></header>
   <div id="seg" role="img"></div>
-  <div id="ask"><h2 id="title"></h2><p id="text"></p></div>
+  <div id="ask"><div id="head2"><button id="up"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M14 3L6 11L14 19" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2 id="title"></h2></div><p id="text"></p></div>
   <div id="globe" tabindex="0" role="application"><canvas id="cMap"></canvas><canvas id="cTop"></canvas><div id="zoom"><button id="zi">+</button><button id="zo">−</button></div></div>
   <section id="panel" aria-live="polite"><p id="wait">Karte lädt …</p></section>
 </main>
@@ -86,13 +90,15 @@ dl div{display:flex;flex-direction:column-reverse;justify-content:flex-end}dd{ma
 <script src="lib/d3-array.min.js"></script><script src="lib/d3-geo.min.js"></script><script src="lib/topojson-client.min.js"></script><script src="geo.js"></script>
 <script>
 {
-const $ = id => document.getElementById(id), KEY = 'azimut.v1', G = Geo, GAMES = ['lat', 'pin', 'ray', 'fly', 'fix'];
+const $ = id => document.getElementById(id), KEY = 'azimut.v1' /* alter Name, damit Spielstände bleiben */, G = Geo, GAMES = ['lat', 'pin', 'ray', 'fly', 'fix'];
 const INK = '#0a1a4a', HOT = '#f0127a', SUN = '#ffe14d';
 const calm = matchMedia('(prefers-reduced-motion:reduce)');
 const T = {
   de: {
     stats: 'Statistik', help: 'Regeln', practice: 'Übung', close: 'Alles klar', other: 'Play in English', globe: 'Globus. Pfeiltasten drehen, Plus und Minus zoomen, Enter setzt den Punkt in die Mitte.', zi: 'Vergrößern', zo: 'Verkleinern',
-    names: { lat: 'Nordlage', pin: 'Punktlandung', ray: 'Geradeaus', fly: 'Luftlinie', fix: 'Peilung' },
+    names: { lat: 'Nordnung', pin: 'Punktlandung', ray: 'Geradewogs', fly: 'Überflieger', fix: 'Trilemma' },
+    desc: { lat: 'Fünf Städte von Nord nach Süd', pin: 'Eine Stadt, keine Grenzen', ray: 'Übers Meer. Wo kommst du an?', fly: 'Welche Länder liegen unter dir?', fix: 'Drei Entfernungen, ein Ort' },
+    hi: 'Fünf Spiele, eine Kugel', intro: 'Dein Bild von der Welt kommt von flachen Karten. Und die bluffen.', play: 'Spielen', first: n => `Los geht’s mit ${n}`, go: n => `Weiter: ${n}`, up: 'Zur Übersicht',
     ask: {
       lat: () => 'Welche Stadt liegt am nördlichsten? Tippe alle fünf von Nord nach Süd an.',
       pin: d => `Wo liegt ${d}? Tippe auf den Globus.`,
@@ -106,15 +112,17 @@ const T = {
     fLat: 'So liegen sie wirklich:', fPin: (a, c) => `${a} liegt hier: ${c}.`, fRay: (c, k) => `Nach ${k} km triffst du auf dieses Land: ${c}.`, fFly: (h, n, w) => `${h} von ${n} Ländern gefunden${w ? `, ${w} falsch` : ''}. In Flugrichtung:`, fFix: (a, c) => `Gesucht war ${a} (${c}).`,
     N: 'N', S: 'S', wind: ['Nord', 'Nordost', 'Ost', 'Südost', 'Süd', 'Südwest', 'West', 'Nordwest'], comp: ['N', 'O', 'S', 'W'],
     rank: ['Verschollen', 'Vom Kurs abgekommen', 'Grob auf Kurs', 'Sicher auf Kurs', 'Weltklasse'], of: 'von 5.000 Punkten',
-    share: 'Ergebnis teilen', copied: 'Kopiert. Jetzt einfügen und angeben.', manual: 'Zum Kopieren markieren:', train: 'Übungsrunde', again: 'Noch eine Runde', back: 'Zur Tagesrunde', again2: 'Tippe auf eine Zeile, um die Lösung noch mal zu sehen.',
+    share: 'Ergebnis teilen', copied: 'Kopiert. Jetzt einfügen und angeben.', manual: 'Zum Kopieren markieren:', train: 'Übungsrunde', again: 'Noch eine Runde', back: 'Zur Tagesrunde', again2: 'Tippe ein Spiel an, um die Lösung noch mal zu sehen.',
     nextIn: x => `Nächste Runde in ${x}`, fresh: 'Die neue Runde ist da. Jetzt spielen', st: ['Gespielt', 'Schnitt', 'Bestwert', 'Serie'], per: 'Schnitt pro Minispiel',
     err: 'Die Karte konnte nicht geladen werden. Bitte lade die Seite neu.',
-    rules: ['Jeden Tag fünf Minispiele, für alle dieselben. Pro Spiel gibt es bis zu 1.000 Punkte und nur einen Versuch.', '<b>Nordlage:</b> Fünf Städte von Nord nach Süd ordnen.', '<b>Punktlandung:</b> Eine Stadt auf dem Globus ohne Grenzen finden.', '<b>Geradeaus:</b> Vom Start aus immer geradeaus übers Meer. 0° ist Norden, 90° Osten, 180° Süden, 270° Westen. Geradeaus heißt: ohne zu lenken, nicht am Breitengrad entlang.', '<b>Luftlinie:</b> Die Länder unter der kürzesten Flugroute auswählen.', '<b>Peilung:</b> Einen Ort aus drei Entfernungen bestimmen.', 'Drehe den Globus mit dem Finger, zoome mit zwei Fingern.'],
+    rules: ['Jeden Tag fünf Minispiele, für alle dieselben. Du entscheidest die Reihenfolge. Pro Spiel gibt es bis zu 1.000 Punkte und nur einen Versuch.', '<b>Nordnung:</b> Fünf Städte von Nord nach Süd ordnen.', '<b>Punktlandung:</b> Eine Stadt auf dem Globus ohne Grenzen finden.', '<b>Geradewogs:</b> Vom Start aus immer geradeaus übers Meer. 0° ist Norden, 90° Osten, 180° Süden, 270° Westen. Geradeaus heißt: ohne zu lenken, nicht am Breitengrad entlang.', '<b>Überflieger:</b> Die Länder unter der kürzesten Flugroute auswählen.', '<b>Trilemma:</b> Einen Ort aus drei Entfernungen bestimmen.', 'Drehe den Globus mit dem Finger, zoome mit zwei Fingern.'],
     src: 'Karte: Natural Earth. Grenzen vereinfacht, umstrittene Gebiete kommen nicht als Antwort vor.'
   },
   en: {
     stats: 'Stats', help: 'Rules', practice: 'Practice', close: 'Got it', other: 'Auf Deutsch spielen', globe: 'Globe. Arrow keys rotate, plus and minus zoom, Enter places the point in the centre.', zi: 'Zoom in', zo: 'Zoom out',
-    names: { lat: 'Latitude', pin: 'Pinpoint', ray: 'Straight ahead', fly: 'Flight path', fix: 'Cross bearing' },
+    names: { lat: 'Norder', pin: 'Pinpoint', ray: 'Dead Ahead', fly: 'Flyover', fix: 'Trilemma' },
+    desc: { lat: 'Five famous cities from north to south', pin: 'One city, one globe, no borders', ray: 'Straight across the sea. Where do you land?', fly: 'Which countries lie below the flight?', fix: 'Three distances, one hidden place' },
+    hi: 'Five games, one globe', intro: 'Your picture of the world comes from flat maps. And they bluff.', play: 'Play', first: n => `Start with ${n}`, go: n => `Next: ${n}`, up: 'Overview',
     ask: {
       lat: () => 'Which city is furthest north? Tap all five from north to south.',
       pin: d => `Where is ${d}? Tap the globe.`,
@@ -128,10 +136,10 @@ const T = {
     fLat: 'This is the real order:', fPin: (a, c) => `${a} is here: ${c}.`, fRay: (c, k) => `After ${k} km you reach ${c}.`, fFly: (h, n, w) => `${h} of ${n} countries found${w ? `, ${w} wrong` : ''}. In flight order:`, fFix: (a, c) => `The place was ${a} (${c}).`,
     N: 'N', S: 'S', wind: ['north', 'northeast', 'east', 'southeast', 'south', 'southwest', 'west', 'northwest'], comp: ['N', 'E', 'S', 'W'],
     rank: ['Lost at sea', 'Off course', 'Roughly on course', 'Firmly on course', 'World class'], of: 'of 5,000 points',
-    share: 'Share result', copied: 'Copied. Paste it and show off.', manual: 'Select to copy:', train: 'Practice round', again: 'Another round', back: 'Back to today', again2: 'Tap a row to see its answer again.',
+    share: 'Share result', copied: 'Copied. Paste it and show off.', manual: 'Select to copy:', train: 'Practice round', again: 'Another round', back: 'Back to today', again2: 'Tap a game to see its answer again.',
     nextIn: x => `Next round in ${x}`, fresh: 'The new round is here. Play now', st: ['Played', 'Average', 'Best', 'Streak'], per: 'Average per mini-game',
     err: 'The map could not be loaded. Please reload the page.',
-    rules: ['Five mini-games a day, the same for everyone. Up to 1,000 points each, one attempt only.', '<b>Latitude:</b> order five cities from north to south.', '<b>Pinpoint:</b> find a city on a globe without borders.', '<b>Straight ahead:</b> go straight across the sea. 0° is north, 90° east, 180° south, 270° west. Straight means without steering, not along the parallel.', '<b>Flight path:</b> pick the countries below the shortest route.', '<b>Cross bearing:</b> find a place from three distances.', 'Drag to rotate the globe, pinch to zoom.'],
+    rules: ['Five mini-games a day, the same for everyone, in any order. Up to 1,000 points each, one attempt only.', '<b>Norder:</b> order five cities from north to south.', '<b>Pinpoint:</b> find a city on a globe without borders.', '<b>Dead Ahead:</b> go straight across the sea. 0° is north, 90° east, 180° south, 270° west. Straight means without steering, not along the parallel.', '<b>Flyover:</b> pick the countries below the shortest route.', '<b>Trilemma:</b> find a place from three distances.', 'Drag to rotate the globe, pinch to zoom.'],
     src: 'Map: Natural Earth. Borders simplified, disputed territories are never an answer.'
   }
 };
@@ -140,13 +148,13 @@ const T = {
 let mem = { stats: { played: 0, sum: 0, best: 0, streak: 0, last: 0, per: [0, 0, 0, 0, 0] } };
 try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.stats) mem = s; } catch {}
 let L = mem.lang || (/^de/i.test(navigator.language) ? 'de' : 'en'), t = T[L], D, W, g = null;
-// g: mode, no, ans (Antworten), at (aktuelles Spiel), show (Auflösung offen), cur (Entwurf)
-const save = () => { if (g && g.mode === 'd') mem.daily = { no: g.no, ans: g.ans }; try { localStorage.setItem(KEY, JSON.stringify(mem)); } catch {} };
+// g: mode, no, ans (Antworten, null = offen), at (Spiel, -1 = Übersicht), show (Auflösung offen), cur (Entwurf), drafts
+const save = () => { if (g && g.mode === 'd') mem.daily = { v: D.v, no: g.no, ans: g.ans }; try { localStorage.setItem(KEY, JSON.stringify(mem)); } catch {} };
 const num = n => Math.round(n).toLocaleString(L);
 const P = i => [D.places[i][2], D.places[i][3]], nm = i => D.places[i][L === 'de' ? 0 : 1], land = c => D.countries[c]?.[L === 'de' ? 0 : 1] || '';
 const day = () => D.days[g.mode === 'd' ? (g.no - 1) % 365 : 365 + g.no];
 const today = () => G.dayNo(new Date());
-const kind = () => GAMES[g.at], ended = () => g.ans.length === 5 && !g.show;
+const kind = () => GAMES[g.at], full = () => g.ans.every(Boolean), nextUp = () => g.ans.findIndex(a => !a);
 const latOf = d => Object.fromEntries(d.lat.map(i => [i, P(i)[1]]));
 function points(k) {
   const a = g.ans[k], d = day();
@@ -158,7 +166,7 @@ function points(k) {
     case 'fix': return G.near(G.dist(a, P(d.fix.t)), 60, 700);
   }
 }
-const total = () => g.ans.reduce((s, _, k) => s + points(k), 0);
+const total = () => g.ans.reduce((s, a, k) => s + (a ? points(k) : 0), 0);
 
 /* ---------- Globus ---------- */
 const box = $('globe'), cx = $('cMap').getContext('2d'), ct = $('cTop').getContext('2d');
@@ -195,7 +203,7 @@ function drawMap() {
   cx.lineJoin = 'round';
   cx.beginPath(); cx.arc(w / 2, h / 2, R, 0, 7); cx.fillStyle = sea; cx.fill();
   shape(cx, line, m.land, '#fff');
-  const seen = g && (g.show || ended());
+  const seen = g && g.show;
   if (seen) {
     for (const id of lit()) if (W.by[id]) shape(cx, line, W.by[id], '#ffb8d8');
     shape(cx, line, m.border, null, '#8c9ccb', .9);
@@ -231,8 +239,8 @@ function course(a, brg, km) { // Weg als dichte Punktfolge, damit auch lange Str
 }
 function drawTop() {
   ct.clearRect(0, 0, w, h); labels = [];
-  if (!g) return;
-  const d = day(), k = kind(), show = g.show || ended(), a = show ? g.ans[g.at] : g.cur;
+  if (!g || g.at < 0) return;
+  const d = day(), k = kind(), show = g.show, a = show ? g.ans[g.at] : g.cur;
   if (k === 'lat' && show) {
     for (const i of d.lat) { const la = P(i)[1]; shape(ct, over, d3.geoCircle().center([0, 90]).radius(90 - la).precision(2)(), null, HOT, 1.6); }
     for (const i of d.lat) dot(P(i), HOT, nm(i));
@@ -274,7 +282,7 @@ function animate(ms) {
   requestAnimationFrame(step);
 }
 function place(x, y) {
-  if (!g || g.show || ended() || !['pin', 'ray', 'fix'].includes(kind())) return;
+  if (!g || g.show || !['pin', 'ray', 'fix'].includes(kind())) return;
   if (Math.hypot(x - w / 2, y - h / 2) > base * view.z) return;
   const p = proj.invert([x, y]); if (!p || isNaN(p[0])) return;
   g.cur = p.map(v => +v.toFixed(3)); draw(); const b = $('ok'); if (b) { b.disabled = false; b.textContent = t.ok; }
@@ -315,10 +323,12 @@ function ui() {
   $('bStats').textContent = t.stats; $('bHelp').textContent = t.help; box.setAttribute('aria-label', t.globe); $('zi').setAttribute('aria-label', t.zi); $('zo').setAttribute('aria-label', t.zo);
   if (!D || !g) return;
   $('day').textContent = g.mode === 'd' ? '#' + g.no : t.practice;
-  $('seg').innerHTML = GAMES.map((_, i) => `<i class="${i === g.at && !ended() ? 'now' : ''}">${i < g.ans.length ? `<b style="width:${points(i) / 10}%"></b>` : ''}</i>`).join('');
-  $('seg').setAttribute('aria-label', `${g.ans.length} / 5`);
-  $('ask').hidden = ended();
-  if (ended()) { finale(); return draw(); }
+  $('seg').innerHTML = GAMES.map((_, i) => `<i class="${i === g.at ? 'now' : ''}">${g.ans[i] ? `<b style="width:${points(i) / 10}%"></b>` : ''}</i>`).join('');
+  $('seg').setAttribute('aria-label', `${g.ans.filter(Boolean).length} / 5`);
+  document.querySelector('main').classList.toggle('home', g.at < 0);
+  $('up').hidden = g.at < 0; $('up').setAttribute('aria-label', t.up); $('logo').setAttribute('aria-label', 'Globluff, ' + t.up);
+  $('ask').hidden = g.at < 0 && full();
+  if (g.at < 0) { home(); return draw(); }
   const d = day(), k = kind();
   $('title').textContent = t.names[k];
   $('text').textContent = k === 'pin' ? t.ask.pin(nm(d.pin)) : k === 'ray' ? t.ask.ray(nm(d.ray.i)) : k === 'fly' ? t.ask.fly(nm(d.fly.a), nm(d.fly.b)) : t.ask[k]();
@@ -344,14 +354,14 @@ function input() {
   $('ok').onclick = lock;
 }
 $('panel').addEventListener('click', e => {
-  const b = e.target.closest('[data-v]'); if (!b || g.show || ended()) return;
+  const b = e.target.closest('[data-v]'); if (!b || g.at < 0 || g.show) return;
   const v = +b.dataset.v, o = g.cur || []; g.cur = o.includes(v) ? o.filter(x => x !== v) : [...o, v]; input();
 });
 function lock() {
   if (!g.cur || g.show) return;
   if (kind() === 'lat' && g.cur.length < 5) return;
-  g.ans.push(g.cur); g.cur = null; g.show = true;
-  if (g.mode === 'd' && g.ans.length === 5 && mem.stats.last < g.no) {
+  g.ans[g.at] = g.cur; g.cur = null; g.show = true;
+  if (g.mode === 'd' && full() && mem.stats.last < g.no) {
     const s = mem.stats, n = total();
     s.streak = s.last === g.no - 1 ? s.streak + 1 : 1; s.last = g.no; s.played++; s.sum += n; s.best = Math.max(s.best, n);
     g.ans.forEach((_, i) => { s.per[i] += points(i); });
@@ -378,32 +388,51 @@ function detail() {
   return `<p class="fact">${t.off(num(G.dist(a, to)), x)}</p>`;
 }
 function reveal() {
-  $('panel').innerHTML = `<p class="score"><span class="big">${num(points(g.at))}</span>${t.pts}</p>${detail()}<button class="go" id="ok">${g.at === 4 ? t.sum : t.next}</button>`;
-  $('ok').onclick = () => {
-    g.show = false; g.cur = null; growing++; grow = 1;
-    if (g.at < 4) { g.at++; startView(); } else aim();
-    ui(); scrollTo(0, 0);
-  };
+  const n = nextUp();
+  $('panel').innerHTML = `<p class="score"><span class="big">${num(points(g.at))}</span>${t.pts}</p>${detail()}<button class="go" id="ok">${n < 0 ? t.sum : t.go(t.names[GAMES[n]])}</button>`;
+  $('ok').onclick = () => open(n);
+}
+// i = Spiel oder -1 für die Übersicht
+function open(i) {
+  if (g.at >= 0) g.drafts[g.at] = g.cur;
+  growing++; grow = 1; g.at = i; g.show = i >= 0 && !!g.ans[i]; g.cur = i >= 0 && !g.show && g.drafts[i] || null;
+  if (i < 0) { flyTo([view.lo, 18], 1, 500); spin(); } else if (g.show) aim(); else startView();
+  ui(); scrollTo(0, 0);
+}
+$('up').onclick = $('logo').onclick = () => { if (g) open(-1); };
+let spinning = 0;
+function spin() { // Übersicht: Globus dreht sich langsam, bis man ihn anfasst
+  const run = ++spinning, f0 = flying; let last = performance.now();
+  if (calm.matches) return;
+  const step = now => { if (run !== spinning || g.at >= 0 || flying !== f0) return;
+    if (now - last > 30) { view.lo += Math.min(100, now - last) * .006; last = now; clampView(); touch(); } requestAnimationFrame(step); };
+  setTimeout(() => requestAnimationFrame(step), 520);
 }
 function startView() { // Startblick verrät nichts über die Antwort
   const d = day(), k = kind();
   if (k === 'ray') flyTo(P(d.ray.i)); else if (k === 'fly') flyTo(mid(P(d.fly.a), P(d.fly.b))); else flyTo([10, 20]);
 }
-function finale() {
-  const n = total(), r = n >= 4500 ? 4 : n >= 3500 ? 3 : n >= 2300 ? 2 : n >= 1200 ? 1 : 0, dly = g.mode === 'd';
-  $('panel').innerHTML = `<div class="end"><p class="score"><span class="big">${num(n)}</span>${t.of}</p><h2>${t.rank[r]}</h2>
-    <p class="note" id="line" role="status">${t.again2}</p>
-    <div class="rows">${GAMES.map((k, i) => `<button data-r="${i}" class="${i === g.at ? 'on' : ''}">${t.names[k]}<span class="bar"><i style="width:${points(i) / 10}%"></i></span><b>${num(points(i))}</b></button>`).join('')}</div>
-    <div class="two">${dly ? `<button class="go" id="share">${t.share}</button><button class="line" id="train">${t.train}</button>` : `<button class="go" id="train">${t.again}</button><button class="line" id="back">${t.back}</button>`}</div>${dly ? '<p id="next"></p>' : ''}</div>`;
-  for (const b of $('panel').querySelectorAll('[data-r]')) b.onclick = () => { g.at = +b.dataset.r; ui(); aim(); };
-  $('train').onclick = () => load('p', Math.floor(Math.random() * (D.days.length - 365)));
-  if (dly) $('share').onclick = share; else $('back').onclick = daily;
+function home() {
+  const n = total(), r = n >= 4500 ? 4 : n >= 3500 ? 3 : n >= 2300 ? 2 : n >= 1200 ? 1 : 0, dly = g.mode === 'd', all = full(), nx = nextUp();
+  $('title').textContent = t.hi; $('text').textContent = t.intro;
+  const rows = GAMES.map((k, i) => g.ans[i] ? `<button data-r="${i}"><span>${t.names[k]}</span><span class="bar"><i style="width:${points(i) / 10}%"></i></span><b>${num(points(i))}</b></button>`
+    : `<button data-r="${i}" class="open"><span>${t.names[k]}<small>${t.desc[k]}</small></span><span class="play">${t.play}</span></button>`).join('');
+  const back = dly ? '' : `<button class="line" id="back">${t.back}</button>`;
+  $('panel').innerHTML = `<div class="end">${all ? `<p class="score"><span class="big">${num(n)}</span>${t.of}</p><h2>${t.rank[r]}</h2><p class="note" id="line" role="status">${t.again2}</p>` : ''}
+    <div class="rows">${rows}</div>
+    ${!all ? `<button class="go" id="begin">${nx === 0 && n === 0 ? t.first(t.names[GAMES[nx]]) : t.go(t.names[GAMES[nx]])}</button>${back}`
+      : dly ? `<div class="two"><button class="go" id="share">${t.share}</button><button class="line" id="train">${t.train}</button></div><p id="next"></p>`
+      : `<div class="two"><button class="go" id="train">${t.again}</button>${back}</div>`}</div>`;
+  for (const b of $('panel').querySelectorAll('[data-r]')) b.onclick = () => open(+b.dataset.r);
+  const on = (id, f) => { if ($(id)) $(id).onclick = f; };
+  on('begin', () => open(nx)); on('share', share); on('back', () => daily());
+  on('train', () => load('p', Math.floor(Math.random() * (D.days.length - 365))));
   tick();
 }
 async function share() {
   const own = self === top && location.protocol === 'https:' ? '\n' + location.origin + location.pathname : ''; // Link erst auf eigener Adresse
   const sq = g.ans.map((_, i) => { const p = points(i); return p >= 900 ? '🟩' : p >= 600 ? '🟨' : p >= 300 ? '🟧' : '🟥'; }).join('');
-  const text = `Azimut #${g.no} 🌍 ${num(total())}/${num(5000)}\n${sq}${own}`, el = $('line');
+  const text = `Globluff #${g.no} 🌍 ${num(total())}/${num(5000)}\n${sq}${own}`, el = $('line');
   if (own && navigator.share && matchMedia('(pointer:coarse)').matches) { try { await navigator.share({ text }); return; } catch (e) { if (e.name === 'AbortError') return; } }
   try { await navigator.clipboard.writeText(text); el.textContent = t.copied; }
   catch { el.style.whiteSpace = 'pre-line'; el.style.userSelect = 'text'; el.textContent = t.manual + '\n' + text; }
@@ -411,20 +440,20 @@ async function share() {
 function tick() {
   if (!g || g.mode !== 'd') return;
   const now = new Date(), fresh = today() !== g.no, el = $('next');
-  if (fresh && !g.ans.length && !g.cur) return daily();
+  if (fresh && g.at < 0 && !g.ans.some(Boolean)) return daily();
   if (!el) return;
   if (fresh) { if (!el.firstElementChild) { el.innerHTML = `<button class="line" id="new">${t.fresh}</button>`; $('new').onclick = () => daily(); } return; }
   const s = Math.max(0, Math.round((new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1) - now) / 1000));
   el.textContent = t.nextIn([s / 3600, s / 60 % 60, s % 60].map(x => String(Math.floor(x)).padStart(2, '0')).join(':'));
 }
 function load(mode, no, d) {
-  const ans = d && Array.isArray(d.ans) ? d.ans.slice(0, 5) : [];
-  growing++; grow = 1;
-  g = { mode, no, ans, at: Math.min(4, ans.length), show: false, cur: ans.length < 5 && d && d.cur || null };
-  if (ended()) aim(); else startView();
-  ui(); scrollTo(0, 0);
+  const old = d && d.v === D.v && Array.isArray(d.ans) ? d.ans : []; // andere Datenversion: Antworten passen nicht mehr
+  g = { mode, no, ans: GAMES.map((_, i) => old[i] || null), at: -1, show: false, cur: null, drafts: [] };
+  const i = old.length && Number.isInteger(d.at) ? d.at : -1;
+  if (i >= 0) g.drafts[i] = d.cur;
+  open(i);
 }
-const daily = d => { const no = today(), m = mem.daily && mem.daily.no === no ? mem.daily : null; load('d', no, m ? { ans: m.ans, cur: d && d.cur } : d && d.ans ? d : null); };
+const daily = d => { const no = today(), m = mem.daily && mem.daily.no === no && mem.daily.v === D.v ? mem.daily : null; load('d', no, m || d ? { ...d, ...m } : null); };
 
 function help() {
   $('dHelp').innerHTML = `<h2>${t.help}</h2><ul>${t.rules.map(r => `<li>${r}</li>`).join('')}</ul><p>${t.src}</p><form method="dialog"><button class="go">${t.close}</button></form><button id="lang" class="line" lang="${L === 'de' ? 'en' : 'de'}">${t.other}</button>`;
@@ -444,7 +473,7 @@ setInterval(tick, 1000);
 
 ui();
 const hot = window.claude && window.claude.hot;
-if (hot && hot.snapshot) hot.snapshot(() => g && { mode: g.mode, no: g.no, ans: g.ans, cur: g.cur });
+if (hot && hot.snapshot) hot.snapshot(() => g && { v: D.v, mode: g.mode, no: g.no, ans: g.ans, at: g.at, cur: g.cur });
 const get = f => fetch(f).then(r => { if (!r.ok) throw Error(f); return r.json(); });
 Promise.all([get('data/world.json'), get('data/puzzles.json')]).then(([m, p]) => {
   D = p; W = { hi: prep(m.hi), lo: prep(m.lo), by: {} };

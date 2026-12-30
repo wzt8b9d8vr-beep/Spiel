@@ -1,6 +1,6 @@
-# Azimut – fünf schwere Geografie-Minispiele am Tag
+# Globluff – fünf knifflige Geografie-Minispiele am Tag
 
-Nordlage, Punktlandung, Geradeaus, Luftlinie und Peilung auf einem drehbaren Globus ohne Grenzen.
+Nordnung, Punktlandung, Geradewogs, Überflieger und Trilemma auf einem drehbaren Globus ohne Grenzen.
 Bis zu 5.000 Punkte, für alle dieselbe Runde.
 
 - `index.html`: Oberfläche (Deutsch und Englisch), Spielstand liegt nur im Browser
@@ -13,4 +13,4 @@ Bis zu 5.000 Punkte, für alle dieselbe Runde.
 Kein Build nötig: Ordner auf einen beliebigen statischen Webspace legen.
 Lokal starten: `python3 -m http.server`, Tests: `node --test`
 
-**Wichtig nach dem Start:** Ein neuer Lauf von `tools/build.js` ändert alle Tagesrunden.
+**Wichtig nach dem Start:** Ein neuer Lauf von `tools/build.js` ändert alle Tagesrunden. Dann `v` in den Daten erhöhen, damit alte Antworten nicht falsch gewertet werden.
