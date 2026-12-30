@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Wackel</title>
+<meta name="claude:search" content="Wackel is a daily puzzle version of Mikado, the pick-up sticks childhood game. Everyone gets the same pile each day and has ten moves to pull free sticks and score as many points as possible; pulling a covered stick wobbles and costs a move. Bright yellow table with lacquered sticks, streaks, statistics, a shareable result, a best-solution replay and practice piles. German and English.">
+<meta name="description" content="Das tägliche Mikado: ein Stapel, zehn Züge, so viele Punkte wie möglich.">
+<meta name="theme-color" content="#ffc61a">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffc61a'/%3E%3Cg stroke-width='5' stroke-linecap='round'%3E%3Cpath d='M6 9l20 14' stroke='%23d92b1f'/%3E%3Cpath d='M9 26L22 6' stroke='%231a4fd6'/%3E%3C/g%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Dela;src:url(fonts/dela.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Rubik;src:url(fonts/rubik.woff2) format("woff2");font-weight:300 900;font-display:swap}
+:root{--bg:#ffc61a;--ink:#1c1710;--deep:#f0a800;--paper:#fff8e2;--red:#d92b1f}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.4 Rubik,system-ui,sans-serif;color-scheme:light;overflow-x:clip}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;min-height:44px;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+h1,h2,.big{font-family:Dela,Rubik,sans-serif;font-weight:400;line-height:1.05;margin:0}
+main{height:100%;min-height:560px;max-width:620px;margin:auto;padding:8px 16px 14px;display:grid;grid-template:"head" auto "tally" auto "board" minmax(220px,1fr) "panel" auto/minmax(0,1fr);gap:6px}
+header{grid-area:head;display:flex;align-items:center;gap:2px}
+h1{font-size:28px}
+#day{margin:4px auto 0 8px;font-weight:600;font-size:15px}
+header button{min-width:44px;padding:0 6px;font-size:15px;font-weight:600;border-radius:10px}
+header button:hover{background:var(--deep)}
+#tally{grid-area:tally;display:flex;align-items:center;justify-content:space-between;gap:12px}
+#tally .big{font-size:26px;white-space:nowrap}
+#tally small{font:600 15px Rubik,sans-serif}
+#pips{display:flex;gap:5px}
+#pips i{width:11px;height:32px;border-radius:6px;background:var(--deep);border:2px solid transparent}
+#pips i.v{border-color:var(--ink)}
+#pips i.x{background:none;border:0;position:relative}
+#pips i.x::before,#pips i.x::after{content:"";position:absolute;left:4px;top:5px;width:4px;height:22px;border-radius:2px;background:var(--red);transform:rotate(28deg)}
+#pips i.x::after{transform:rotate(-28deg)}
+#board{grid-area:board;width:100%;height:100%;display:block;touch-action:none;cursor:pointer;user-select:none;-webkit-user-select:none;overflow:visible;border-radius:16px}
+#panel{grid-area:panel;position:relative;z-index:1}
+.keys{display:flex;justify-content:space-between;gap:8px;list-style:none;margin:0 0 8px;padding:0}
+.keys li{flex:1;display:flex;flex-direction:column;align-items:center;font-weight:700;line-height:1.2}
+.keys svg{width:100%;height:16px;display:block}
+#msg{margin:0 0 8px;min-height:2.8em;display:flex;align-items:center;justify-content:center;text-align:center;text-wrap:balance}
+.go{width:100%;min-height:54px;padding:8px 16px;background:var(--ink);color:#fff;border-radius:14px;font-weight:700;font-size:18px}
+.go:hover{background:#000}
+.go:disabled{background:var(--deep);color:var(--ink);cursor:default}
+.two{display:flex;gap:8px;margin-top:8px}
+.two button{flex:1;border:2px solid var(--ink);border-radius:14px;font-weight:600;padding:6px 8px;line-height:1.2}
+.two button:hover{background:var(--deep)}
+#res{text-align:center}
+#res .big{font-size:52px}
+#res h2{font-size:22px}
+#res p{margin:4px 0 10px}
+#next{margin:10px 0 0!important;font-variant-numeric:tabular-nums}
+#next button{text-decoration:underline;font-weight:700}
+[hidden]{display:none!important}
+dialog{border:0;border-radius:20px;background:var(--paper);color:var(--ink);padding:22px;width:min(420px,calc(100% - 32px));max-height:calc(100% - 32px);overflow:auto}
+dialog::backdrop{background:#1c1710b0}
+dialog h2{font-size:26px;margin-bottom:14px}
+dialog ul.rules{padding-left:20px;margin:0 0 18px}
+dialog .rules li{margin-bottom:8px}
+dialog .two{margin-top:8px}
+dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 18px;text-align:center}
+dl div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
+dd{margin:0;font:400 23px Dela,sans-serif;white-space:nowrap}
+dt{font-size:14px;line-height:1.2}
+.row{display:grid;grid-template-columns:76px minmax(0,1fr);align-items:center;gap:8px;margin-bottom:5px;font-size:15px}
+.row b{display:block;min-width:28px;width:max-content;padding:2px 8px;background:#1a4fd6;color:#fff;border-radius:6px;text-align:right;box-sizing:border-box}
+#hist{margin-bottom:18px}
+@media(min-width:820px){
+ main{max-width:1080px;grid-template:"board head" 1fr "board tally" auto "board panel" 1fr/minmax(0,1.5fr) minmax(300px,1fr);column-gap:44px;row-gap:26px;padding:24px}
+ header{align-self:end}h1{font-size:44px}#day{margin-top:14px;font-size:17px}
+}
+@media(max-height:640px) and (max-width:819px){#msg{min-height:0}#res .big{font-size:36px}}
+</style>
+</head>
+<body>
+<main>
+  <header><h1>Wackel</h1><span id="day"></span>
+    <button id="bStats"></button><button id="bHelp"></button></header>
+  <div id="tally"><div class="big"><span id="score">0</span> <small id="pts"></small></div><div id="pips" role="img"></div></div>
+  <svg id="board" viewBox="0 0 1000 1060" tabindex="0" role="application"></svg>
+  <section id="panel">
+    <div id="play"><ul class="keys"></ul><p id="msg" role="status"></p><button id="pull" class="go"></button></div>
+    <div id="res" hidden></div>
+  </section>
+</main>
+<dialog id="dHelp"></dialog>
+<dialog id="dStats"></dialog>
+<script src="engine.js"></script>
+<script>
+{
+const E = Engine, $ = id => document.getElementById(id), KEY = 'wackel.v1';
+const KIND = {
+  20: { c: '#1c1710', b: '#fff', e: '⚫' }, 10: { c: '#1a4fd6', b: '#fff', e: '🔵' }, 5: { c: '#d92b1f', b: '#fff', e: '🔴' },
+  3: { c: '#118a4a', b: '#fff', e: '🟢' }, 2: { c: '#fffdf4', b: '#1c1710', e: '⚪' }
+};
+const T = {
+  de: {
+    stats: 'Statistik', help: 'Regeln', pts: 'Punkte', practice: 'Übung', close: 'Alles klar',
+    board: 'Stapel aus Stäbchen. Mit den Pfeiltasten wählen, mit Enter ziehen.',
+    first: 'Tippe ein Stäbchen an, auf dem kein anderes liegt.', pick: 'Wähle ein Stäbchen',
+    pull: v => `Ziehen für ${v} Punkte`, left: n => n === 1 ? 'Letzter Zug. Welches Stäbchen lohnt sich noch?' : `Sauber gezogen. Noch ${n} Züge.`,
+    wob: n => 'Gewackelt! Da lag noch etwas drauf. ' + (n === 1 ? 'Noch ein Zug.' : `Noch ${n} Züge.`),
+    moves: n => `${n} von 10 Zügen verbraucht`,
+    rank: ['Erdbeben', 'Leichtes Zittern', 'Ruhige Hand', 'Fast perfekt', 'Perfekt gezogen'],
+    of: (s, b, p) => `${s} von ${b} möglichen Punkten`, streak: n => n === 1 ? '' : ` · ${n} Tage in Folge`,
+    share: 'Ergebnis teilen', copied: 'Kopiert. Jetzt einfügen und angeben.', manual: 'Zum Kopieren markieren:',
+    show: 'Beste Lösung', train: 'Übungsstapel', again: 'Noch ein Stapel', back: 'Zum Tagesstapel',
+    next: t => `Nächster Stapel in ${t}`, fresh: 'Der neue Stapel ist da. Jetzt spielen', demo: (a, b) => `Beste Lösung: Zug ${a}, ${b} Punkte`,
+    played: 'Gespielt', avg: 'Schnitt', run: 'Serie', max: 'Längste Serie',
+    rules: ['Jeden Tag ein Stapel, für alle derselbe.', 'Du hast zehn Züge. Hol so viele Punkte wie möglich.',
+      'Ziehen kannst du nur, was frei liegt. Liegt noch etwas darauf, wackelt es und der Zug ist weg.',
+      'Du kannst in Ruhe auswählen. Erst der Knopf zieht.', 'Wertvolle Stäbchen liegen oft tief. Lohnt sich das Freilegen?']
+  },
+  en: {
+    stats: 'Stats', help: 'Rules', pts: 'points', practice: 'Practice', close: 'Got it',
+    board: 'Pile of sticks. Choose with the arrow keys, pull with Enter.',
+    first: 'Tap a stick that has no other stick on top of it.', pick: 'Choose a stick',
+    pull: v => `Pull for ${v} points`, left: n => n === 1 ? 'Last move. Which stick is still worth it?' : `Clean pull. ${n} moves left.`,
+    wob: n => 'It wobbled! Something was on top. ' + (n === 1 ? 'One move left.' : `${n} moves left.`),
+    moves: n => `${n} of 10 moves used`,
+    rank: ['Earthquake', 'Slight tremble', 'Steady hand', 'Almost perfect', 'Perfect pull'],
+    of: (s, b) => `${s} of ${b} possible points`, streak: n => n === 1 ? '' : ` · ${n} days in a row`,
+    share: 'Share result', copied: 'Copied. Paste it and show off.', manual: 'Select to copy:',
+    show: 'Best solution', train: 'Practice pile', again: 'Another pile', back: 'Back to today',
+    next: t => `Next pile in ${t}`, fresh: 'The new pile is here. Play now', demo: (a, b) => `Best solution: move ${a}, ${b} points`,
+    played: 'Played', avg: 'Average', run: 'Streak', max: 'Best streak',
+    rules: ['One pile a day, the same for everyone.', 'You have ten moves. Score as many points as you can.',
+      'You can only pull a stick that lies free. If something is on top, it wobbles and the move is lost.',
+      'Take your time choosing. Only the button pulls.', 'Valuable sticks often lie deep. Is it worth digging?']
+  }
+};
+
+let mem = { stats: { played: 0, sum: 0, streak: 0, max: 0, last: 0, hist: [0, 0, 0, 0, 0] } };
+try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.stats) mem = s; } catch {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(mem)); } catch {} };
+let L = mem.lang || (/^de/i.test(navigator.language) ? 'de' : 'en'), t = T[L];
+// log: Zug für Zug, id = gezogen, -1-id = gewackelt
+let g = null, sel = null, demo = 0, note = '';
+const calm = matchMedia('(prefers-reduced-motion:reduce)');
+
+const today = () => E.dayNo(new Date());
+const gone = () => g.log.reduce((m, x) => x >= 0 ? m | 1 << x : m, 0);
+const score = () => g.log.reduce((s, x) => x >= 0 ? s + g.p.sticks[x].v : s, 0);
+const done = () => g.log.length >= E.MOVES;
+const pct = () => Math.floor(score() * 100 / g.p.best);
+const tier = p => p >= 100 ? 4 : p >= 90 ? 3 : p >= 75 ? 2 : p >= 50 ? 1 : 0;
+
+function body(v, half) {
+  const k = KIND[v], h = half, r = 11;
+  const shape = `M${-h} 0L${-h + 26} ${-r}H${h - 26}L${h} 0L${h - 26} ${r}H${-h + 26}Z`;
+  let marks = '';
+  if (v === 20) for (let x = -h + 44; x < h - 44; x += 34) marks += `M${x} ${r}l14 ${-2 * r}h9l-14 ${2 * r}z`;
+  else for (let i = 0; i < { 10: 4, 5: 3, 3: 2, 2: 1 }[v]; i++) for (const s of [-1, 1]) marks += `M${s * (h - 42 - i * 22) - 5} ${-r}h10v${2 * r}h-10z`;
+  return { shape, html: `<path d="${shape}" fill="${k.c}"/><path d="${marks}" fill="${k.b}"/>` +
+    `<path d="M${-h + 30} -5H${h - 30}" stroke="#fff" stroke-opacity="${v === 2 ? 0 : .38}" stroke-width="3"/>` +
+    `<path d="${shape}" fill="none" stroke="#1c1710" stroke-width="3.5" stroke-linejoin="round"/>` };
+}
+
+function drawBoard(mask) {
+  const all = g.p.sticks, xs = all.flatMap(s => [s.x1, s.x2]), ys = all.flatMap(s => [s.y1, s.y2]), pad = 28;
+  const x0 = Math.min(...xs) - pad, y0 = Math.min(...ys) - pad;
+  $('board').setAttribute('viewBox', [x0, y0, Math.max(...xs) + pad - x0, Math.max(...ys) + pad + 8 - y0].join(' '));
+  $('board').innerHTML = g.p.sticks.filter(s => !(mask >> s.id & 1)).map(s => {
+    const c = (s.x2 - s.x1) / E.LEN, n = (s.y2 - s.y1) / E.LEN, x = (s.x1 + s.x2) / 2, y = (s.y1 + s.y2) / 2;
+    const b = body(s.v, E.LEN / 2), m = (dx, dy) => `matrix(${c} ${n} ${-n} ${c} ${x + dx} ${y + dy})`;
+    return `<g data-id="${s.id}"><g transform="${m(7, 12)}"><g class="mv"><path d="${b.shape}" fill="#5a3200" fill-opacity=".34"/></g></g>` +
+      `<g transform="${m(0, 0)}"><g class="mv"><path class="halo" d="${b.shape}" fill="none" stroke="#fff" stroke-width="26" stroke-linejoin="round" opacity="0"/>${b.html}</g></g></g>`;
+  }).join('');
+  mark();
+}
+const node = id => $('board').querySelector(`[data-id="${id}"]`);
+function mark() {
+  for (const n of $('board').querySelectorAll('[data-id]')) n.querySelector('.halo').setAttribute('opacity', +n.dataset.id === sel ? 1 : 0);
+}
+function move(id, frames, ms) {
+  const n = node(id);
+  if (!n || calm.matches || !n.animate) return Promise.resolve();
+  return Promise.all([...n.querySelectorAll('.mv')].map(e => e.animate(frames, { duration: ms, easing: 'ease-in-out' }).finished)).catch(() => {});
+}
+const slide = async id => {
+  const n = node(id), s = g.p.sticks[id];
+  if (!n) return;
+  n.removeAttribute('data-id'); n.dataset.out = 1;
+  const dir = s.x1 + s.x2 > 1000 === s.x2 > s.x1 ? 1 : -1; // zur näheren Seite hinaus
+  if (!calm.matches && n.animate) await Promise.all([...n.querySelectorAll('.mv')].map(e =>
+    e.animate([{ transform: 'none', opacity: 1 }, { opacity: 1, offset: .6 }, { transform: `translateX(${dir * 620}px)`, opacity: 0 }], { duration: 380, easing: 'ease-in', fill: 'forwards' }).finished)).catch(() => {});
+  n.remove();
+};
+const shake = (id, a) => move(id, [0, a, -a, a * .7, -a * .7, a * .3, 0].map(d => ({ transform: `rotate(${d}deg)` })), 480);
+
+function ui() {
+  const over = done(), used = g.log.length;
+  document.documentElement.lang = L;
+  $('bStats').textContent = t.stats; $('bHelp').textContent = t.help; $('pts').textContent = t.pts;
+  $('day').textContent = g.mode === 'd' ? '#' + g.no : t.practice;
+  $('board').setAttribute('aria-label', t.board);
+  $('score').textContent = score();
+  $('pips').setAttribute('aria-label', t.moves(used));
+  $('pips').innerHTML = Array.from({ length: E.MOVES }, (_, i) => {
+    const x = g.log[i];
+    return x === undefined ? '<i></i>' : x < 0 ? '<i class="x"></i>' : `<i class="v" style="background:${KIND[g.p.sticks[x].v].c}"></i>`;
+  }).join('');
+  $('play').hidden = over; $('res').hidden = !over;
+  if (!over) {
+    $('msg').textContent = note || (used ? t.left(E.MOVES - used) : t.first);
+    $('pull').disabled = sel === null;
+    $('pull').textContent = sel === null ? t.pick : t.pull(g.p.sticks[sel].v);
+  } else result();
+}
+
+function result() {
+  const p = pct(), st = mem.stats, d = g.mode === 'd';
+  $('res').innerHTML = `<div class="big">${p} %</div><h2>${t.rank[tier(p)]}</h2>
+    <p id="line" role="status">${t.of(score(), g.p.best)}${d ? t.streak(st.streak) : ''}</p>
+    ${d ? `<button class="go" id="share">${t.share}</button>` : `<button class="go" id="again">${t.again}</button>`}
+    <div class="two"><button id="show">${t.show}</button><button id="other">${d ? t.train : t.back}</button></div>
+    <p id="next"></p>`;
+  $('show').onclick = showBest;
+  $('other').onclick = d ? train : () => loadDaily();
+  if (d) $('share').onclick = share; else $('again').onclick = train;
+  tick();
+}
+
+function pick(id) {
+  if (done() || id === sel) return;
+  sel = id; mark(); ui();
+}
+
+function pull() {
+  if (sel === null || done()) return;
+  const id = sel, block = E.blockers(g.p.sticks, id, gone());
+  sel = null; mark();
+  if (block.length) {
+    g.log.push(-1 - id);
+    note = t.wob(E.MOVES - g.log.length);
+    shake(id, 2.4); block.forEach(b => shake(b.id, 4));
+    if (navigator.vibrate) try { navigator.vibrate([40, 40, 60]); } catch {}
+  } else {
+    g.log.push(id); note = '';
+    slide(id);
+  }
+  if (g.mode === 'd') {
+    mem.daily = { no: g.no, log: g.log };
+    const st = mem.stats;
+    if (done() && st.last < g.no) {
+      st.streak = st.last === g.no - 1 ? st.streak + 1 : 1;
+      st.max = Math.max(st.max, st.streak); st.last = g.no;
+      st.played++; st.sum += pct(); st.hist[tier(pct())]++;
+    }
+    save();
+  }
+  ui();
+}
+
+function load(mode, no, log) {
+  demo++; sel = null; note = '';
+  g = { mode, no, p: mode === 'd' ? E.daily(no) : E.practice(no), log: Array.isArray(log) ? log.slice() : [] };
+  drawBoard(gone()); ui();
+}
+function loadDaily(extra) {
+  const no = today(), s = mem.daily && mem.daily.no === no ? mem.daily.log : extra;
+  load('d', no, s);
+}
+const train = () => load('p', Math.floor(Math.random() * 1e9), []);
+
+async function showBest() {
+  const run = ++demo, wait = ms => new Promise(r => setTimeout(r, ms));
+  drawBoard(0);
+  let sum = 0, k = 0;
+  $('line').textContent = t.demo(0, 0);
+  await wait(700);
+  for (const id of g.p.path) {
+    if (run !== demo) return;
+    sel = id; mark(); await wait(450);
+    if (run !== demo) return;
+    sel = null; sum += g.p.sticks[id].v; $('line').textContent = t.demo(++k, sum);
+    await slide(id); await wait(200);
+  }
+}
+
+async function share() {
+  const row = g.log.map(x => x < 0 ? '💥' : KIND[g.p.sticks[x].v].e).join('');
+  // Der Link kommt erst dazu, wenn das Spiel auf einer eigenen Adresse läuft
+  const own = self === top && location.protocol === 'https:' ? '\n' + location.origin + location.pathname : '';
+  const text = `Wackel #${g.no}\n${score()}/${g.p.best} (${pct()} %)\n${row}${own}`;
+  if (own && navigator.share && matchMedia('(pointer:coarse)').matches) {
+    try { await navigator.share({ text }); return; } catch (e) { if (e.name === 'AbortError') return; }
+  }
+  const line = $('line');
+  try { await navigator.clipboard.writeText(text); line.textContent = t.copied; }
+  catch { line.style.whiteSpace = 'pre-line'; line.style.userSelect = 'text'; line.textContent = t.manual + '\n' + text; }
+}
+
+function tick() {
+  if (!g || g.mode !== 'd') return;
+  const now = new Date(), fresh = today() !== g.no;
+  if (fresh && !g.log.length) return loadDaily();
+  const el = $('next');
+  if (!done() || !el) return;
+  if (fresh) {
+    if (!el.firstElementChild) { el.innerHTML = `<button id="new">${t.fresh}</button>`; $('new').onclick = () => loadDaily(); }
+    return;
+  }
+  const s = Math.max(0, Math.round((new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1) - now) / 1000));
+  el.textContent = t.next([s / 3600, s / 60 % 60, s % 60].map(x => String(Math.floor(x)).padStart(2, '0')).join(':'));
+}
+
+const keyList = () => '<ul class="keys">' + keyItems() + '</ul>';
+const keyItems = () => [20, 10, 5, 3, 2].map(v => `<li><svg viewBox="-135 -16 270 32" aria-hidden="true">${body(v, 130).html}</svg>${v}</li>`).join('');
+function help() {
+  $('dHelp').innerHTML = `<h2>${t.help}</h2><ul class="rules">${t.rules.map(r => `<li>${r}</li>`).join('')}</ul>${keyList()}<form method="dialog"><button class="go">${t.close}</button></form><div class="two"><button id="lang" lang="${L === 'de' ? 'en' : 'de'}">${L === 'de' ? 'Play in English' : 'Auf Deutsch spielen'}</button></div>`;
+  $('lang').onclick = () => { L = L === 'de' ? 'en' : 'de'; t = T[L]; mem.lang = L; note = ''; save(); ui(); help(); };
+  if (!$('dHelp').open) $('dHelp').showModal();
+}
+function stats() {
+  const s = mem.stats, m = Math.max(1, ...s.hist), alive = s.last >= today() - 1 ? s.streak : 0;
+  const cells = [[t.played, s.played], [t.avg, s.played ? Math.round(s.sum / s.played) + ' %' : '–'], [t.run, alive], [t.max, s.max]];
+  $('dStats').innerHTML = `<h2>${t.stats}</h2><dl>${cells.map(c => `<div><dt>${c[0]}</dt><dd>${c[1]}</dd></div>`).join('')}</dl>
+    <div id="hist">${['100 %', '90–99 %', '75–89 %', '50–74 %', '0–49 %'].map((n, i) => `<div class="row"><span>${n}</span><div><b style="width:${s.hist[4 - i] / m * 100}%">${s.hist[4 - i]}</b></div></div>`).join('')}</div>
+    <form method="dialog"><button class="go">${t.close}</button></form>`;
+  $('dStats').showModal();
+}
+
+// Zielhilfe: nächstes Stäbchen zum Finger, an Kreuzungen gewinnt das obere
+function at(ev) {
+  const q = new DOMPoint(ev.clientX, ev.clientY).matrixTransform($('board').getScreenCTM().inverse()), m = gone();
+  let best = null, bd = 60;
+  for (const s of g.p.sticks) {
+    if (m >> s.id & 1) continue;
+    const d = Math.max(14, E.pointDist(q.x, q.y, s));
+    if (d <= bd) { bd = d; best = s.id; }
+  }
+  return best;
+}
+let down = false;
+$('board').addEventListener('mousedown', e => { e.preventDefault(); $('board').blur(); });
+$('board').addEventListener('pointerdown', e => { down = true; const id = at(e); if (id !== null) { note = ''; pick(id); } });
+$('board').addEventListener('pointermove', e => { if (down) { const id = at(e); if (id !== null) pick(id); } });
+for (const x of ['pointerup', 'pointercancel']) addEventListener(x, () => { down = false; });
+$('board').addEventListener('keydown', e => {
+  if (done()) return;
+  const m = gone(), ids = g.p.sticks.map(s => s.id).filter(i => !(m >> i & 1)).reverse();
+  const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+  if (step) { e.preventDefault(); const i = ids.indexOf(sel); pick(ids[i < 0 ? 0 : (i + step + ids.length) % ids.length]); }
+  else if (e.key === 'Enter') { e.preventDefault(); pull(); }
+});
+$('pull').onclick = pull;
+$('bHelp').onclick = help;
+$('bStats').onclick = stats;
+for (const d of document.querySelectorAll('dialog')) d.addEventListener('click', e => { if (e.target === d) d.close(); });
+document.querySelector('#play .keys').innerHTML = keyItems();
+setInterval(tick, 1000);
+
+const hot = window.claude && window.claude.hot;
+if (hot && hot.snapshot) hot.snapshot(() => ({ mode: g.mode, no: g.no, log: g.log }));
+const start = d => d && d.mode === 'p' ? load('p', d.no, d.log) : loadDaily(d && d.no === today() ? d.log : []);
+if (hot && hot.ready) hot.ready(start); else start(hot && hot.data);
+}
+</script>
+</body>
+</html>
