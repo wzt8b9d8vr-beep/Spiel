@@ -2,346 +2,456 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<title>Keksdieb</title>
-<meta name="claude:search" content="Keksdieb (Cookie Thief) is a daily logic deduction game based on the nursery rhyme about who stole the cookie from the cookie jar. Children each make a statement, a known number of them lie, and the player marks who is honest, who lies and who took the cookie. Three puzzles a day from easy to hard, with explained solutions, hints, streaks and a shareable result. Pink kitchen look with cartoon children. A knights-and-knaves, whodunit style puzzle in German and English.">
-<meta name="description" content="Wer hat den Keks aus der Dose geklaut? Drei Logikrätsel am Tag. Manche Kinder lügen.">
-<meta name="theme-color" content="#ff8fb8">
+<title>Azimut</title>
+<meta name="claude:search" content="Azimut is a hard daily geography challenge with five mini-games on a rotatable globe: sort cities by latitude, pin a city on a map without borders, travel straight across the ocean on a compass course, pick the countries under a great-circle flight, and locate a secret place from three distances. 5000 points a day, animated answers, statistics, a shareable result and practice rounds. Vivid blue page with a white and light-blue globe. German and English.">
+<meta name="description" content="Fünf schwere Geografie-Minispiele am Tag, auf einem Globus ohne Grenzen.">
+<meta name="theme-color" content="#1140c9">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23d98b3f' stroke='%233b1420' stroke-width='2.5'/%3E%3Cg fill='%233b1420'%3E%3Ccircle cx='11' cy='11' r='2.6'/%3E%3Ccircle cx='20' cy='13' r='2.6'/%3E%3Ccircle cx='14' cy='21' r='2.6'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%231140c9'/%3E%3Cpath d='M22 5L18 18L8 26L13 13Z' fill='%23fff'/%3E%3Cpath d='M22 5L18 18L13 13Z' fill='%23f0127a'/%3E%3C/svg%3E">
 <style>
-@font-face{font-family:Chango;src:url(fonts/chango.woff2) format("woff2");font-display:swap}
-@font-face{font-family:Rubik;src:url(fonts/rubik.woff2) format("woff2");font-weight:300 900;font-display:swap}
-:root{--bg:#ff8fb8;--deep:#f56a9d;--ink:#3b1420;--paper:#fff;--blue:#1f55d8;--red:#c9241c}
+@font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{--bg:#1140c9;--deep:#0b2d96;--ink:#0a1a4a;--sun:#ffe14d;--hot:#f0127a}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:500 16px/1.35 Rubik,system-ui,sans-serif;color-scheme:light;overflow-x:clip}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:#fff;font:500 16px/1.4 Archivo,system-ui,sans-serif;color-scheme:dark;overflow-x:clip}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;min-height:44px;touch-action:manipulation}
-:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-h1,h2,.big{font-family:Chango,Rubik,sans-serif;font-weight:400;line-height:1.1;margin:0}
-main{max-width:1080px;margin:auto;padding:8px 14px 0}
-header{display:flex;align-items:center}
-h1{font-size:27px}
-#day{margin:4px auto 0 8px;font-weight:600;font-size:15px}
-header button{padding:0 7px;font-weight:600;font-size:15px;border-radius:10px}
-header button:hover{background:var(--deep)}
-#tabs{display:flex;gap:6px;margin:4px 0 8px}
-#tabs button{flex:1;padding:5px 4px;border-radius:12px;background:var(--deep);font-weight:600;line-height:1.15;font-size:15px}
-#tabs button[aria-pressed=true]{background:var(--ink);color:#fff}
-#tabs span{display:flex;justify-content:center;gap:3px;height:15px;margin-top:3px}
-.ck{width:15px;height:15px}
-#top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
-#rule{margin:0;font-size:18px;line-height:1.25;font-weight:600;text-wrap:balance}
-#jar{width:62px;height:68px;flex:none}
-#kids{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.kid{display:grid;grid-template-columns:58px minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:6px;text-align:left;background:var(--paper);border-radius:16px;padding:8px 8px 10px;align-content:start;min-height:122px;user-select:none;-webkit-user-select:none}
-.kid svg{width:58px;height:58px;grid-row:1}
-.kid .who{align-self:center;font-weight:700;font-size:17px;line-height:1.2}
-.kid small{display:block;font-size:14px;font-weight:600;margin-top:2px;opacity:.75}
-.kid q{grid-column:1/-1;margin-top:5px;quotes:none;font-size:15.5px;line-height:1.28;hyphens:manual}
-.kid.m1{background:#cfe0ff}.kid.m1 small{color:var(--blue);opacity:1}
-.kid.m2{background:#ffd5cd}.kid.m2 small{color:var(--red);opacity:1}
-.kid.m3{background:var(--ink);color:#fff}.kid.m3 small{color:#ffb9d2;opacity:1}
-.kid:disabled{cursor:default}
-#bar{position:sticky;bottom:0;background:var(--bg);padding:8px 0 max(12px,env(safe-area-inset-bottom));margin-top:4px}
-#msg{display:flex;align-items:flex-start;gap:6px;margin:0 0 8px;background:var(--paper);border-radius:14px;padding:4px 4px 4px 14px;max-height:34vh;overflow:auto}
-#txt{flex:1;padding:8px 0}#shut{min-width:44px;font-size:24px;line-height:1}
-#home{display:block;margin:10px auto 0}
-.go{width:100%;min-height:52px;padding:8px 14px;background:var(--ink);color:#fff;border-radius:14px;font-weight:700;font-size:17px}
-.go:hover{background:#230a12}
-.go:disabled{background:var(--deep);color:var(--ink);cursor:default}
-.line{border:2px solid var(--ink);border-radius:14px;font-weight:600;padding:6px 14px;line-height:1.2}
-.line:hover{background:var(--deep)}.line:disabled{opacity:.5;cursor:default}
-.acts{display:flex;gap:8px}.acts .line{flex:none}.acts.even>*{flex:1}
-#res{text-align:center;padding:14px 0 28px}
-#res .big{font-size:30px}
-#res p{margin:6px 0 12px}
-#res .acts{max-width:560px;margin:0 auto 8px}
-#res .cookies{display:flex;justify-content:center;gap:6px;margin:0 0 8px}#res .cookies .ck{width:40px;height:40px}
-details{background:var(--paper);border-radius:16px;text-align:left;max-width:720px;margin:12px auto 0;padding:0 16px}
-summary{padding:13px 0;font-weight:700;cursor:pointer}
-details ol{margin:0;padding:0 0 16px 22px}details li{margin-bottom:8px}
-#next{font-variant-numeric:tabular-nums}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+h1,h2,.big{font-weight:850;font-stretch:118%;line-height:1.05;margin:0}
+main{min-height:max(100%,640px);max-width:640px;margin:auto;padding:6px 16px 14px;display:grid;grid-template:"head" auto "seg" auto "ask" auto "globe" minmax(225px,1fr) "panel" auto/minmax(0,1fr);gap:8px}
+header{grid-area:head;display:flex;align-items:center}
+h1{font-size:27px}#day{margin:5px auto 0 9px;font-weight:600}
+header button{padding:0 7px;font-weight:600;border-radius:8px}header button:hover{background:var(--deep)}
+#seg{grid-area:seg;display:flex;gap:5px}
+#seg i{flex:1;height:8px;border-radius:4px;background:var(--deep);overflow:hidden}
+#seg i.now{box-shadow:0 0 0 2px #fff}#seg b{display:block;height:100%;background:var(--sun)}
+#ask{grid-area:ask}#ask h2{font-size:23px}#ask p{margin:4px 0 0;text-wrap:pretty}
+#globe{grid-area:globe;position:relative;touch-action:none;cursor:grab;border-radius:12px;user-select:none;-webkit-user-select:none}
+#globe:active{cursor:grabbing}
+canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;border-radius:12px}
+#zoom{position:absolute;right:0;bottom:0;display:grid;gap:6px}
+#zoom button{width:44px;border-radius:12px;background:var(--deep);font-size:24px;line-height:1}
+#panel{grid-area:panel}
+.go{width:100%;min-height:52px;padding:8px 16px;border-radius:12px;background:var(--sun);color:var(--ink);font-weight:750;font-size:17px}
+@media(hover:hover){.go:hover:enabled{background:#fff}}.go:disabled{background:var(--deep);color:#c3d0f7;cursor:default}
+.line{border:2px solid #fff;border-radius:12px;font-weight:650;padding:6px 14px;width:100%;margin-top:8px}.line:hover{background:var(--deep)}
+.chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:8px}
+.chips button,.chips span{min-height:44px;display:flex;align-items:center;justify-content:center;text-align:center;padding:3px 5px;border-radius:10px;background:var(--deep);font-size:15px;line-height:1.12;font-weight:600;hyphens:auto;overflow-wrap:anywhere}
+.chips button:hover{box-shadow:inset 0 0 0 2px #fff}
+.chips [aria-pressed=true]{background:#fff;color:var(--ink)}
+.chips .hit{background:var(--hot)}.chips .miss{background:none;box-shadow:inset 0 0 0 2px #ff7cb8}.chips .bad{background:none;text-decoration:line-through;opacity:.75;box-shadow:inset 0 0 0 1px #fff}
+.rows{display:grid;gap:5px;margin:0 0 8px;padding:0;list-style:none}
+.rows button,.rows li{min-height:44px;display:flex;align-items:center;gap:12px;padding:4px 12px;border-radius:10px;background:var(--deep);font-weight:650;text-align:left;width:100%}
+.rows button:hover{box-shadow:inset 0 0 0 2px #fff}
+.rows .n{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid #8fa6ee;display:grid;place-items:center;font-weight:800;font-size:15px}
+.rows .on{background:#fff;color:var(--ink)}.rows .on .n{background:var(--ink);color:#fff;border-color:var(--ink)}
+.rows li{min-height:36px;padding-block:2px}.rows li em{margin-left:auto;font-style:normal;font-variant-numeric:tabular-nums}
+.rows li.off .n{border-color:#ff7cb8;color:#ffc2dd}.rows li.good .n{background:var(--sun);color:var(--ink);border-color:var(--sun)}
+.score{display:flex;align-items:baseline;gap:12px;margin:0 0 4px}.score .big{font-size:36px;color:var(--sun)}
+.fact{margin:0 0 10px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:6px}
+.three div{background:var(--deep);border-radius:10px;padding:8px 6px;text-align:center;line-height:1.2;font-size:15px}.three b{display:block;font-size:20px;font-weight:850;font-variant-numeric:tabular-nums}
+.note{margin:0 0 8px;font-size:15px;color:#d5defb}
+.course{display:flex;align-items:center;gap:14px;margin-bottom:8px}.course svg{width:84px;height:84px;flex:none}.course p{margin:0}.course b{font-size:22px;font-weight:850}
+.end .big{font-size:44px;color:var(--sun)}
+.end h2{font-size:22px;margin:2px 0 8px}
+.end .rows button{min-height:44px;display:grid;grid-template-columns:minmax(0,1fr) 84px 48px;gap:10px}.end .rows b{text-align:right;font-variant-numeric:tabular-nums}
+.bar{height:8px;border-radius:4px;background:var(--bg);overflow:hidden}.bar i{display:block;height:100%;background:var(--sun)}
+.end .rows .on .bar{background:#cfd8f3}.end .rows .on .bar i{background:var(--hot)}
+.two{display:flex;gap:8px}.two>*{flex:1;margin:0}
+#next{margin:10px 0 0;text-align:center;font-variant-numeric:tabular-nums}
 [hidden]{display:none!important}
-dialog{border:0;border-radius:20px;background:var(--paper);color:var(--ink);padding:22px;width:min(430px,calc(100% - 28px));max-height:calc(100% - 28px);overflow:auto}
-dialog::backdrop{background:#3b1420b8}
-dialog h2{font-size:25px;margin-bottom:12px}
-dialog ul{margin:0 0 16px;padding-left:20px}dialog li{margin-bottom:8px}
-dialog .acts{margin-top:8px}
-.three{display:flex;justify-content:space-around;margin-bottom:14px;text-align:center;font-weight:700}.three svg{width:74px;height:74px;display:block}
-dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 8px;margin:0 0 18px;text-align:center}
-dl div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
-dd{margin:0;font:400 28px Chango,sans-serif}dt{font-size:15px}
-.shake{animation:sh .4s}@keyframes sh{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
-@media(prefers-reduced-motion:reduce){.shake{animation:none}}
-@media(min-width:760px){
- main{padding:18px 24px 0}h1{font-size:40px}#day{font-size:17px;margin-top:12px}
- #tabs{max-width:520px}#rule{font-size:22px}#jar{width:92px;height:100px;margin-top:-34px}
- #kids{gap:12px;grid-template-columns:repeat(var(--cols),minmax(0,1fr))}
- .kid{grid-template-columns:84px minmax(0,1fr);padding:14px;min-height:178px}.kid svg{width:84px;height:84px}.kid .who{font-size:19px}.kid q{font-size:17px;margin-top:8px}
- #bar .acts{max-width:560px;margin:auto}#msg{max-width:720px;margin-inline:auto}
+dialog{border:0;border-radius:18px;background:#fff;color:var(--ink);padding:22px;width:min(460px,calc(100% - 28px));max-height:calc(100% - 28px);overflow:auto;color-scheme:light}
+dialog::backdrop{background:#06123acc}dialog h2{font-size:25px;margin-bottom:12px}
+dialog ul{margin:0 0 16px;padding-left:18px}dialog li{margin-bottom:8px}
+dialog .go{background:var(--ink);color:#fff}dialog .go:hover{background:var(--bg)}dialog .line{border-color:var(--ink)}dialog .line:hover{background:#e6ecff}
+dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 16px;text-align:center}
+dl div{display:flex;flex-direction:column-reverse;justify-content:flex-end}dd{margin:0;font-weight:850;font-size:23px}dt{font-size:14px;line-height:1.2}
+.av{display:grid;grid-template-columns:112px minmax(0,1fr) 40px;gap:10px;align-items:center;margin-bottom:8px;font-size:15px}.av .bar{background:#d9e1f9}.av .bar i{background:var(--hot)}.av b{text-align:right}
+#avs{margin-bottom:18px}
+@media(min-width:860px){
+ main{max-width:1240px;height:100%;min-height:680px;padding:20px 32px;column-gap:48px;row-gap:14px;grid-template:"globe head" auto "globe seg" auto "globe ask" auto "globe panel" 1fr/minmax(0,1.6fr) minmax(360px,1fr)}
+ h1{font-size:38px}#day{margin-top:11px}#ask h2{font-size:32px;margin-top:14px}#ask p{font-size:18px}
 }
 </style>
 </head>
 <body>
 <main>
-  <header><h1 id="name">Keksdieb</h1><span id="day"></span><button id="bStats"></button><button id="bHelp"></button></header>
-  <div id="tabs"></div>
-  <div id="top"><p id="rule"></p><svg id="jar" viewBox="0 0 92 100" role="img"></svg></div>
-  <div id="kids"></div>
-  <button id="home" class="line" hidden></button>
-  <div id="bar"><div id="msg" hidden><span id="txt" role="status"></span><button id="shut" aria-label="×">×</button></div><div class="acts"><button id="tip" class="line"></button><button id="check" class="go"></button></div></div>
-  <section id="res" hidden></section>
+  <header><h1>Azimut</h1><span id="day"></span><button id="bStats"></button><button id="bHelp"></button></header>
+  <div id="seg" role="img"></div>
+  <div id="ask"><h2 id="title"></h2><p id="text"></p></div>
+  <div id="globe" tabindex="0" role="application"><canvas id="cMap"></canvas><canvas id="cTop"></canvas><div id="zoom"><button id="zi">+</button><button id="zo">−</button></div></div>
+  <section id="panel" aria-live="polite"><p id="wait">Karte lädt …</p></section>
 </main>
 <dialog id="dHelp"></dialog><dialog id="dStats"></dialog>
-<script src="engine.js"></script>
+<script src="lib/d3-array.min.js"></script><script src="lib/d3-geo.min.js"></script><script src="lib/topojson-client.min.js"></script><script src="geo.js"></script>
 <script>
 {
-const E = Engine, $ = id => document.getElementById(id), KEY = 'keksdieb.v1', LIVES = 3;
-const and = (a, w) => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ` ${w} ` + a.at(-1);
+const $ = id => document.getElementById(id), KEY = 'azimut.v1', G = Geo, GAMES = ['lat', 'pin', 'ray', 'fly', 'fix'];
+const INK = '#0a1a4a', HOT = '#f0127a', SUN = '#ffe14d';
+const calm = matchMedia('(prefers-reduced-motion:reduce)');
 const T = {
   de: {
-    name: 'Keksdieb', stats: 'Statistik', help: 'Regeln', practice: 'Übung', close: 'Alles klar', other: 'Play in English',
-    lv: ['Krümel', 'Keks', 'Ganze Dose'], mark: ['unklar', 'ehrlich', 'lügt', 'war’s!'],
-    rule: n => `Genau ${n} lügen. Eins davon hat den Keks geklaut.`, jar: n => `${n} von 3 Keksen übrig`,
-    say: {
-      me: () => 'Wer, ich? Niemals!', was: a => `${a} war’s!`, not: a => `${a} war’s nicht.`, duo: (a, b) => `Es war ${a} oder ${b}.`,
-      lie: a => `${a} lügt.`, hon: a => `${a} ist ehrlich.`, xor: (a, b) => `Von ${a} und ${b} lügt genau eins.`,
-      both: (a, b) => `${a} und ${b} lügen beide.`, any: (a, b) => `${a} oder ${b} lügt, vielleicht auch beide.`,
-      grp: g => `Es war jemand mit ${g}.`, cnt: (g, n) => n === 1 ? `Von denen mit ${g} lügt genau eins.` : `Von denen mit ${g} lügen genau ${n}.`
-    }, grp: ['Brille', 'Mütze'],
-    open: n => n === 1 ? 'Noch 1 Kind offen' : `Noch ${n} Kinder offen`, who: 'Und wer war’s?', count: (a, b) => `${a} statt ${b} Lügner markiert`, check: 'Auflösen',
-    tip: 'Tipp', wrong: 'Das geht noch nicht auf. Ein Keks weg.', look: a => `Schau dir ${a} noch mal an. Da stimmt deine Markierung nicht.`, ok: 'Bis hierhin stimmt alles.',
-    src: (c, p, nm) => c < p.n ? `Aussage von ${nm(c)}` : c === p.n ? `genau ${p.lie} lügen` : 'wer’s war, lügt',
-    lies: a => a.length > 1 ? `${and(a, 'und')} lügen` : `${a[0]} lügt`, hons: a => a.length > 1 ? `${and(a, 'und')} sind ehrlich` : `${a[0]} ist ehrlich`,
-    was: a => `${a} war’s`, nots: a => a.length > 1 ? `${and(a, 'und')} waren’s nicht` : `${a[0]} war’s nicht`,
-    let: x => `Angenommen, ${x}.`, then: 'Dann:', clash: s => `Das passt nicht zu: ${s}.`, so: x => `Also: ${x}.`,
-    win: ['', 'Gerade noch erwischt!', 'Gut kombiniert!', 'Meisterhaft!'], lose: 'Der Keks ist weg', guilty: a => `${a} hat den Keks geklaut.`,
-    why: 'So kommt man drauf', go: n => `Weiter: ${n}`, share: 'Ergebnis teilen', copied: 'Kopiert. Jetzt einfügen und angeben.', manual: 'Zum Kopieren markieren:',
-    train: 'Weiter üben', again: 'Noch eine Dose', back: 'Zum Tagesrätsel', next: x => `Neue Kekse in ${x}`, fresh: 'Neue Kekse sind da. Jetzt spielen',
-    total: (a, s) => `Heute ${a} von 9 Keksen in ${s}`, st: ['Tage gespielt', 'Kekse pro Tag', 'Tage in Folge', 'Längste Serie'],
-    rules: ['Jemand hat den Keks aus der Dose geklaut. Jedes Kind sagt etwas dazu.', 'Wer ehrlich ist, sagt die Wahrheit. Wer lügt, dessen Satz ist falsch.', 'Wie viele lügen, steht oben. Wer’s war, lügt immer.', 'Tippe ein Kind mehrmals an, um es zu markieren:', 'Du hast drei Kekse. Eine falsche Auflösung oder ein Tipp kostet einen.']
+    stats: 'Statistik', help: 'Regeln', practice: 'Übung', close: 'Alles klar', other: 'Play in English', globe: 'Globus. Pfeiltasten drehen, Plus und Minus zoomen, Enter setzt den Punkt in die Mitte.', zi: 'Vergrößern', zo: 'Verkleinern',
+    names: { lat: 'Nordlage', pin: 'Punktlandung', ray: 'Geradeaus', fly: 'Luftlinie', fix: 'Peilung' },
+    ask: {
+      lat: () => 'Welche Stadt liegt am nördlichsten? Tippe alle fünf von Nord nach Süd an.',
+      pin: d => `Wo liegt ${d}? Tippe auf den Globus.`,
+      ray: d => `Du startest in ${d} und fährst immer geradeaus. Wo triffst du nach dem Meer zuerst auf Land? Tippe die Stelle an.`,
+      fly: (a, b) => `Kürzester Flug von ${a} nach ${b}. Welche Länder überfliegst du?`,
+      fix: () => 'Welcher Punkt ist genau so weit von diesen drei Städten entfernt? Tippe ihn an.'
+    },
+    course: 'Kurs', ref: (a, b, k) => `Zum Vergleich: ${a} – ${b} sind ${k} km.`, own: 'Start- und Zielland zählen nicht mit. Falsche Länder kosten Punkte.',
+    set: 'Punkt setzen', ok: 'Festlegen', more: n => n === 1 ? 'Noch 1 Stadt' : `Noch ${n} Städte`, choose: 'Länder auswählen', chosen: n => n === 1 ? '1 Land festlegen' : `${n} Länder festlegen`, next: 'Weiter', sum: 'Zum Ergebnis',
+    pts: 'von 1.000 Punkten', off: (k, x) => `${k} km daneben. ${x}`,
+    fLat: 'So liegen sie wirklich:', fPin: (a, c) => `${a} liegt hier: ${c}.`, fRay: (c, k) => `Nach ${k} km triffst du auf dieses Land: ${c}.`, fFly: (h, n, w) => `${h} von ${n} Ländern gefunden${w ? `, ${w} falsch` : ''}. In Flugrichtung:`, fFix: (a, c) => `Gesucht war ${a} (${c}).`,
+    N: 'N', S: 'S', wind: ['Nord', 'Nordost', 'Ost', 'Südost', 'Süd', 'Südwest', 'West', 'Nordwest'], comp: ['N', 'O', 'S', 'W'],
+    rank: ['Verschollen', 'Vom Kurs abgekommen', 'Grob auf Kurs', 'Sicher auf Kurs', 'Weltklasse'], of: 'von 5.000 Punkten',
+    share: 'Ergebnis teilen', copied: 'Kopiert. Jetzt einfügen und angeben.', manual: 'Zum Kopieren markieren:', train: 'Übungsrunde', again: 'Noch eine Runde', back: 'Zur Tagesrunde', again2: 'Tippe auf eine Zeile, um die Lösung noch mal zu sehen.',
+    nextIn: x => `Nächste Runde in ${x}`, fresh: 'Die neue Runde ist da. Jetzt spielen', st: ['Gespielt', 'Schnitt', 'Bestwert', 'Serie'], per: 'Schnitt pro Minispiel',
+    err: 'Die Karte konnte nicht geladen werden. Bitte lade die Seite neu.',
+    rules: ['Jeden Tag fünf Minispiele, für alle dieselben. Pro Spiel gibt es bis zu 1.000 Punkte und nur einen Versuch.', '<b>Nordlage:</b> Fünf Städte von Nord nach Süd ordnen.', '<b>Punktlandung:</b> Eine Stadt auf dem Globus ohne Grenzen finden.', '<b>Geradeaus:</b> Vom Start aus immer geradeaus übers Meer. 0° ist Norden, 90° Osten, 180° Süden, 270° Westen. Geradeaus heißt: ohne zu lenken, nicht am Breitengrad entlang.', '<b>Luftlinie:</b> Die Länder unter der kürzesten Flugroute auswählen.', '<b>Peilung:</b> Einen Ort aus drei Entfernungen bestimmen.', 'Drehe den Globus mit dem Finger, zoome mit zwei Fingern.'],
+    src: 'Karte: Natural Earth. Grenzen vereinfacht, umstrittene Gebiete kommen nicht als Antwort vor.'
   },
   en: {
-    name: 'Cookie Thief', stats: 'Stats', help: 'Rules', practice: 'Practice', close: 'Got it', other: 'Auf Deutsch spielen',
-    lv: ['Crumb', 'Cookie', 'Whole jar'], mark: ['unsure', 'honest', 'lies', 'did it!'],
-    rule: n => `Exactly ${n} are lying. One of them stole the cookie.`, jar: n => `${n} of 3 cookies left`,
-    say: {
-      me: () => 'Who, me? Couldn’t be!', was: a => `It was ${a}!`, not: a => `It wasn’t ${a}.`, duo: (a, b) => `It was ${a} or ${b}.`,
-      lie: a => `${a} is lying.`, hon: a => `${a} is honest.`, xor: (a, b) => `Exactly one of ${a} and ${b} is lying.`,
-      both: (a, b) => `${a} and ${b} are both lying.`, any: (a, b) => `${a} or ${b} is lying, maybe both.`,
-      grp: g => `It was someone with ${g}.`, cnt: (g, n) => `Exactly ${n} of those with ${g} ${n === 1 ? 'is' : 'are'} lying.`
-    }, grp: ['glasses', 'a hat'],
-    open: n => n === 1 ? '1 child left to mark' : `${n} children left to mark`, who: 'And who did it?', count: (a, b) => `${a} liars marked, not ${b}`, check: 'Solve it',
-    tip: 'Hint', wrong: 'That doesn’t add up yet. One cookie gone.', look: a => `Take another look at ${a}. Your mark is wrong there.`, ok: 'Everything is right so far.',
-    src: (c, p, nm) => c < p.n ? `what ${nm(c)} says` : c === p.n ? `exactly ${p.lie} are lying` : 'the thief lies',
-    lies: a => a.length > 1 ? `${and(a, 'and')} are lying` : `${a[0]} is lying`, hons: a => a.length > 1 ? `${and(a, 'and')} are honest` : `${a[0]} is honest`,
-    was: a => `${a} did it`, nots: a => `${and(a, 'and')} didn’t do it`,
-    let: x => `Suppose ${x}.`, then: 'Then:', clash: s => `That contradicts: ${s}.`, so: x => `So: ${x}.`,
-    win: ['', 'Just in time!', 'Well reasoned!', 'Masterful!'], lose: 'The cookie is gone', guilty: a => `${a} stole the cookie.`,
-    why: 'How to work it out', go: n => `Next: ${n}`, share: 'Share result', copied: 'Copied. Paste it and show off.', manual: 'Select to copy:',
-    train: 'Keep practising', again: 'Another jar', back: 'Back to today', next: x => `New cookies in ${x}`, fresh: 'New cookies are here. Play now',
-    total: (a, s) => `Today ${a} of 9 cookies in ${s}`, st: ['Days played', 'Cookies per day', 'Current streak', 'Best streak'],
-    rules: ['Someone stole the cookie from the cookie jar. Every child has something to say.', 'Honest children tell the truth. If a child lies, the sentence is false.', 'The number of liars is shown at the top. The thief always lies.', 'Tap a child repeatedly to mark it:', 'You have three cookies. A wrong solution or a hint costs one.']
+    stats: 'Stats', help: 'Rules', practice: 'Practice', close: 'Got it', other: 'Auf Deutsch spielen', globe: 'Globe. Arrow keys rotate, plus and minus zoom, Enter places the point in the centre.', zi: 'Zoom in', zo: 'Zoom out',
+    names: { lat: 'Latitude', pin: 'Pinpoint', ray: 'Straight ahead', fly: 'Flight path', fix: 'Cross bearing' },
+    ask: {
+      lat: () => 'Which city is furthest north? Tap all five from north to south.',
+      pin: d => `Where is ${d}? Tap the globe.`,
+      ray: d => `You start in ${d} and keep going straight. Where do you first reach land after the sea? Tap the spot.`,
+      fly: (a, b) => `Shortest flight from ${a} to ${b}. Which countries do you fly over?`,
+      fix: () => 'Which point is exactly this far from these three cities? Tap it.'
+    },
+    course: 'Course', ref: (a, b, k) => `For scale: ${a} – ${b} is ${k} km.`, own: 'The countries of departure and arrival don’t count. Wrong picks cost points.',
+    set: 'Place your point', ok: 'Lock in', more: n => n === 1 ? '1 city to go' : `${n} cities to go`, choose: 'Pick countries', chosen: n => n === 1 ? 'Lock in 1 country' : `Lock in ${n} countries`, next: 'Next', sum: 'See result',
+    pts: 'of 1,000 points', off: (k, x) => `${k} km off. ${x}`,
+    fLat: 'This is the real order:', fPin: (a, c) => `${a} is here: ${c}.`, fRay: (c, k) => `After ${k} km you reach ${c}.`, fFly: (h, n, w) => `${h} of ${n} countries found${w ? `, ${w} wrong` : ''}. In flight order:`, fFix: (a, c) => `The place was ${a} (${c}).`,
+    N: 'N', S: 'S', wind: ['north', 'northeast', 'east', 'southeast', 'south', 'southwest', 'west', 'northwest'], comp: ['N', 'E', 'S', 'W'],
+    rank: ['Lost at sea', 'Off course', 'Roughly on course', 'Firmly on course', 'World class'], of: 'of 5,000 points',
+    share: 'Share result', copied: 'Copied. Paste it and show off.', manual: 'Select to copy:', train: 'Practice round', again: 'Another round', back: 'Back to today', again2: 'Tap a row to see its answer again.',
+    nextIn: x => `Next round in ${x}`, fresh: 'The new round is here. Play now', st: ['Played', 'Average', 'Best', 'Streak'], per: 'Average per mini-game',
+    err: 'The map could not be loaded. Please reload the page.',
+    rules: ['Five mini-games a day, the same for everyone. Up to 1,000 points each, one attempt only.', '<b>Latitude:</b> order five cities from north to south.', '<b>Pinpoint:</b> find a city on a globe without borders.', '<b>Straight ahead:</b> go straight across the sea. 0° is north, 90° east, 180° south, 270° west. Straight means without steering, not along the parallel.', '<b>Flight path:</b> pick the countries below the shortest route.', '<b>Cross bearing:</b> find a place from three distances.', 'Drag to rotate the globe, pinch to zoom.'],
+    src: 'Map: Natural Earth. Borders simplified, disputed territories are never an answer.'
   }
 };
-
-/* ---------- Bilder ---------- */
-const INK = '#3b1420';
-// Haut, Haar, Frisur, Pulli
-const LOOK = [['#f6c9a4', '#7a3b1d', 3, '#ffb703'], ['#f9d5b5', '#e2a23b', 0, '#1f55d8'], ['#d99b6c', '#24130f', 5, '#e8452c'], ['#8d5a3b', '#1d100c', 2, '#19a7a0'],
-  ['#fbdcc3', '#d5592a', 5, '#7b4bd1'], ['#c98a5b', '#3a1a10', 1, '#ff6f3c'], ['#6f4329', '#160b08', 0, '#ffc93c'], ['#fbd9bd', '#f0c35b', 1, '#e8452c'],
-  ['#f3c39d', '#4b2414', 4, '#19a7a0'], ['#a9714a', '#20110c', 2, '#1f55d8'], ['#fce0ca', '#b9b2c9', 4, '#ff6f3c'], ['#f5cba6', '#5b2f18', 0, '#2f9e63']];
-function face(look, glasses, hat, m) {
-  const [skin, hair, style, shirt] = LOOK[look], o = `stroke="${INK}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"`;
-  const back = [
-    '', `<path d="M20 48Q18 14 50 14T80 48V80Q72 86 64 78H36Q28 86 20 80Z" fill="${hair}" ${o}/>`,
-    `<path d="M18 52a11 11 0 0 1 1-20a13 13 0 0 1 17-16a16 16 0 0 1 28 0a13 13 0 0 1 17 16a11 11 0 0 1 1 20Z" fill="${hair}" ${o}/>`,
-    `<g fill="${hair}" ${o}><ellipse cx="15" cy="52" rx="9" ry="15"/><ellipse cx="85" cy="52" rx="9" ry="15"/></g>`,
-    hat ? '' : `<circle cx="50" cy="12" r="10" fill="${hair}" ${o}/>`, ''][style];
-  const front = style === 5 ? 'M23 42L20 24L33 28L36 13L48 24L60 11L65 26L79 21L77 42Q64 32 50 34T23 42Z'
-    : style === 0 ? 'M23 44Q20 15 52 16Q82 18 77 44Q70 40 67 31Q45 38 34 31Q31 39 23 44Z' : 'M23 46Q20 16 50 16T77 46Q66 42 54 27Q42 42 23 46Z';
-  const cap = hat ? `<path d="M22 36Q22 8 50 8T78 36Z" fill="${shirt}" ${o}/><path d="M50 9V33M36 13L33 33M64 13L67 33" stroke="${INK}" stroke-opacity=".3" stroke-width="3"/><rect x="18" y="30" width="64" height="11" rx="5.5" fill="#fff" ${o}/><circle cx="50" cy="7" r="6" fill="#fff" ${o}/>` : '';
-  const brow = m >= 2 ? 'M33 43L44 46M67 43L56 46' : 'M34 43Q39 40 44 43M56 43Q61 40 66 43';
-  return `<svg viewBox="0 0 100 100" aria-hidden="true">${back}
-    <path d="M18 101Q20 80 50 80T82 101Z" fill="${shirt}" ${o}/><path d="M42 72h16v10q-8 7-16 0z" fill="${skin}"/>
-    <circle cx="22" cy="54" r="6" fill="${skin}" ${o}/><circle cx="78" cy="54" r="6" fill="${skin}" ${o}/>
-    <path d="M23 46Q23 22 50 22T77 46Q78 80 50 80T23 46Z" fill="${skin}" ${o}/><path d="M66 27Q80 34 76 56Q72 80 50 80Q70 70 66 27Z" fill="${INK}" opacity=".1"/>
-    <path d="${front}" fill="${hair}" ${o}/>
-    ${m === 3 ? `<path d="M22 47Q36 41 50 48Q64 41 78 47V58Q66 66 50 57Q34 66 22 58Z" fill="${INK}"/><g fill="#fff"><circle cx="39" cy="53" r="5.5"/><circle cx="61" cy="53" r="5.5"/></g>` : ''}
-    ${hat ? '' : `<path d="${brow}" fill="none" stroke="${INK}" stroke-width="3" stroke-linecap="round"/>`}
-    <g fill="${INK}"><circle cx="${m >= 2 ? 42 : 39}" cy="53" r="3.6"/><circle cx="${m >= 2 ? 64 : 61}" cy="53" r="3.6"/></g>
-    ${glasses ? `<g fill="#fff" fill-opacity=".35" stroke="${m === 3 ? '#ffb9d2' : INK}" stroke-width="3.4"><circle cx="38.5" cy="53" r="10"/><circle cx="61.5" cy="53" r="10"/><path d="M48.5 52h3M28 51l-6-1M72 51l6-1" fill="none"/></g>` : ''}
-    ${m >= 2 ? `<path d="M48 57L88 61Q93 66 87 68L48 65Z" fill="${skin}" ${o}/>` : `<path d="M50 57q4 5-1 6" fill="none" ${o}/>`}
-    ${m === 1 ? `<path d="M39 67Q50 79 61 67Z" fill="#fff" ${o}/>` : m === 2 ? `<path d="M41 73q5-4 9 0t9 0" fill="none" ${o}/>` : m === 3 ? `<path d="M40 71q10 6 18 0" fill="none" ${o}/><g fill="#d98b3f"><circle cx="36" cy="73" r="2.4"/><circle cx="44" cy="78" r="2"/><circle cx="60" cy="77" r="2.4"/></g>` : `<path d="M43 71h14" ${o}/>`}
-    ${cap}</svg>`;
-}
-const cookie = (x, y, r) => `<g transform="translate(${x} ${y}) scale(${r / 14})"><circle r="14" fill="#d98b3f" stroke="${INK}" stroke-width="2.5"/><path d="M-9 6A11 11 0 0 0 10 4A14 14 0 0 1-9 6Z" fill="${INK}" opacity=".18"/><g fill="${INK}"><circle cx="-5" cy="-5" r="2.7"/><circle cx="5" cy="-3" r="2.7"/><circle cx="-2" cy="5" r="2.7"/></g></g>`;
-const ck = on => `<svg class="ck" viewBox="-16 -16 32 32" aria-hidden="true">${on ? cookie(0, 0, 14) : '<circle r="12" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="5 4.4" opacity=".6"/>'}</svg>`;
-const cks = n => [0, 1, 2].map(i => ck(i < n)).join('');
-const jar = n => `${[[31, 74], [58, 75], [44, 53]].slice(0, n).map(c => cookie(c[0], c[1], 14)).join('')}
-  <path d="M20 26H72Q86 38 86 58V80Q86 96 70 96H22Q6 96 6 80V58Q6 38 20 26Z" fill="#fff" fill-opacity=".35" stroke="${INK}" stroke-width="4"/>
-  <path d="M16 78V58Q17 46 25 38" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
-  <rect x="13" y="13" width="66" height="14" rx="6" fill="#1f55d8" stroke="${INK}" stroke-width="4"/><circle cx="46" cy="8" r="6" fill="#1f55d8" stroke="${INK}" stroke-width="4"/>`;
 
 /* ---------- Zustand ---------- */
-const blank = () => ({ marks: [], lives: LIVES, over: 0, sec: 0 }); // over: 1 gelöst, 2 verloren
-let mem = { stats: { played: 0, sum: 0, streak: 0, max: 0, last: 0 } };
+let mem = { stats: { played: 0, sum: 0, best: 0, streak: 0, last: 0, per: [0, 0, 0, 0, 0] } };
 try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.stats) mem = s; } catch {}
-let L = mem.lang || (/^de/i.test(navigator.language) ? 'de' : 'en'), t = T[L], g = null, note = '', keep = false; // keep: Tipp bleibt beim Markieren stehen
-const save = () => { if (g && g.mode === 'd') mem.daily = { no: g.no, lvl: g.lvl, rounds: g.rounds }; try { localStorage.setItem(KEY, JSON.stringify(mem)); } catch {} };
-const today = () => E.dayNo(new Date());
-const P = () => g.puz[g.lvl] ||= E.make(g.mode + g.no, g.lvl), R = () => g.rounds[g.lvl];
-const nm = i => E.NAMES[P().kids[i]];
-const time = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
-const total = k => g.rounds.reduce((a, r) => a + (k === 'sec' ? r.sec : r.over === 1 ? r.lives : 0), 0);
-const allDone = () => g.rounds.every(r => r.over);
+let L = mem.lang || (/^de/i.test(navigator.language) ? 'de' : 'en'), t = T[L], D, W, g = null;
+// g: mode, no, ans (Antworten), at (aktuelles Spiel), show (Auflösung offen), cur (Entwurf)
+const save = () => { if (g && g.mode === 'd') mem.daily = { no: g.no, ans: g.ans }; try { localStorage.setItem(KEY, JSON.stringify(mem)); } catch {} };
+const num = n => Math.round(n).toLocaleString(L);
+const P = i => [D.places[i][2], D.places[i][3]], nm = i => D.places[i][L === 'de' ? 0 : 1], land = c => D.countries[c]?.[L === 'de' ? 0 : 1] || '';
+const day = () => D.days[g.mode === 'd' ? (g.no - 1) % 365 : 365 + g.no];
+const today = () => G.dayNo(new Date());
+const kind = () => GAMES[g.at], ended = () => g.ans.length === 5 && !g.show;
+const latOf = d => Object.fromEntries(d.lat.map(i => [i, P(i)[1]]));
+function points(k) {
+  const a = g.ans[k], d = day();
+  switch (GAMES[k]) {
+    case 'lat': return G.sorted(a, latOf(d));
+    case 'pin': return G.near(G.dist(a, P(d.pin)), 40, 900);
+    case 'ray': return G.near(G.dist(a, d.ray.q), 100, 1000);
+    case 'fly': return G.picks(a, d.fly.right);
+    case 'fix': return G.near(G.dist(a, P(d.fix.t)), 60, 700);
+  }
+}
+const total = () => g.ans.reduce((s, _, k) => s + points(k), 0);
 
-function say(p, i) {
-  const s = p.says[i];
-  if (s.k === 'grp') return t.say.grp(t.grp[s.a]);
-  if (s.k === 'cnt') return t.say.cnt(t.grp[s.a], s.b);
-  return t.say[s.k](nm(s.a ?? 0), nm(s.b ?? 0));
+/* ---------- Globus ---------- */
+const box = $('globe'), cx = $('cMap').getContext('2d'), ct = $('cTop').getContext('2d');
+const proj = d3.geoOrthographic().clipAngle(90).precision(.4), line = d3.geoPath(proj, cx), over = d3.geoPath(proj, ct);
+const view = { lo: 10, la: 25, z: 1 };
+let w = 0, h = 0, base = 1, moving = false, raf = 0, grow = 1, flying = 0, settle = 0;
+// Künstliche Schnittkanten am 180. Längengrad und am Südpol weglassen
+function clean(m) {
+  const out = [];
+  for (const l of m.coordinates) { let cur = [];
+    for (let i = 0; i < l.length; i++) {
+      const p = l[i], q = l[i - 1], cut = x => Math.abs(x[0]) > 179.97 || x[1] < -89.9;
+      if (q && cut(p) && cut(q)) { if (cur.length > 1) out.push(cur); cur = [p]; } else cur.push(p);
+    }
+    if (cur.length > 1) out.push(cur); }
+  return { type: 'MultiLineString', coordinates: out };
 }
-const list = m => P().kids.map((_, i) => i).filter(i => m >> i & 1).map(nm);
-function diff(a, b) {
-  const lies = b.must & ~a.must, hon = a.may & ~b.may, one = E.bits(b.T) === 1 && E.bits(a.T) > 1, out = a.T & ~b.T & b.may;
-  return [lies && t.lies(list(lies)), hon && t.hons(list(hon)), one ? t.was(list(b.T)[0]) : out && t.nots(list(out))].filter(Boolean).join(', ');
+function prep(o) {
+  const c = o.objects.c;
+  return { land: topojson.merge(o, c.geometries.filter(x => x.type)), coast: clean(topojson.mesh(o, c, (a, b) => a === b)), border: topojson.mesh(o, c, (a, b) => a !== b) };
 }
-function stepText(s) {
-  const p = P(), src = c => t.src(c, p, nm), cap = x => x[0].toUpperCase() + x.slice(1);
-  if (s.kind === 'fact') { const d = diff(s.from, s.to); return d && `${cap(src(s.c))}. ${t.so(d)}`; }
-  const n = nm(s.who), end = s.as === 'lie' ? t.hons([n]) : s.as === 'hon' ? t.lies([n]) : t.nots([n]);
-  const chain = s.chain.map(x => [diff(x.from, x.to), src(x.c)]).filter(x => x[0]).map(x => `${x[0]} (${x[1]})`);
-  return [t.let(s.as === 'lie' ? t.lies([n]) : s.as === 'hon' ? t.hons([n]) : t.was(n)), chain.length && `${t.then} ${chain.join('; ')}.`, t.clash(src(s.conflict)), t.so(end)].filter(Boolean).join(' ');
+function size() {
+  const r = box.getBoundingClientRect(), k = Math.min(2, devicePixelRatio || 1);
+  w = r.width; h = r.height; base = Math.min(w, h) / 2 - 4;
+  for (const c of [$('cMap'), $('cTop')]) { c.width = Math.round(w * k); c.height = Math.round(h * k); c.getContext('2d').setTransform(k, 0, 0, k, 0, 0); }
+  draw();
 }
+const shape = (ctx, path, obj, fill, stroke, lw) => { ctx.beginPath(); path(obj); if (fill) { ctx.fillStyle = fill; ctx.fill(); } if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.stroke(); } };
+function drawMap() {
+  proj.translate([w / 2, h / 2]).scale(base * view.z).rotate([-view.lo, -view.la]).clipExtent([[-2, -2], [w + 2, h + 2]]);
+  cx.clearRect(0, 0, w, h);
+  const m = moving ? W.lo : W.hi, R = base * view.z, sea = cx.createRadialGradient(w / 2 - R * .35, h / 2 - R * .4, R * .1, w / 2, h / 2, R);
+  sea.addColorStop(0, '#c4e8ff'); sea.addColorStop(1, '#7fc3f7');
+  cx.lineJoin = 'round';
+  cx.beginPath(); cx.arc(w / 2, h / 2, R, 0, 7); cx.fillStyle = sea; cx.fill();
+  shape(cx, line, m.land, '#fff');
+  const seen = g && (g.show || ended());
+  if (seen) {
+    for (const id of lit()) if (W.by[id]) shape(cx, line, W.by[id], '#ffb8d8');
+    shape(cx, line, m.border, null, '#8c9ccb', .9);
+  }
+  shape(cx, line, m.coast, null, INK, moving ? .8 : 1);
+  cx.beginPath(); cx.arc(w / 2, h / 2, R, 0, 7); cx.strokeStyle = INK; cx.lineWidth = 2; cx.stroke();
+}
+const lit = () => { const d = day(), k = kind(); return k === 'fly' ? d.fly.right : k === 'ray' ? [d.ray.l] : []; };
+const seenPt = p => d3.geoDistance(p, [view.lo, view.la]) < Math.PI / 2;
+let labels = [];
+function dot(p, fill, text, r = 6.5) {
+  if (!seenPt(p)) return;
+  const [x, y] = proj(p);
+  ct.beginPath(); ct.arc(x, y, r, 0, 7); ct.fillStyle = fill; ct.fill(); ct.lineWidth = 2.5; ct.strokeStyle = INK; ct.stroke();
+  if (text) labels.push([x, y, text]);
+}
+function putLabels() {
+  ct.font = '700 15px Archivo,system-ui,sans-serif'; ct.lineJoin = 'round'; ct.textBaseline = 'middle';
+  const put = [];
+  for (const [x, y, s] of labels) {
+    const tw = ct.measureText(s).width;
+    const spots = [[x + 12, y], [x - 12 - tw, y], [x - tw / 2, y - 19], [x - tw / 2, y + 19], [x + 12, y - 19], [x + 12, y + 19]].map(([a, b]) => [Math.max(4, Math.min(w - tw - 4, a)), Math.max(10, Math.min(h - 10, b))]);
+    const s0 = spots.find(([a, b]) => !put.some(q => a < q[0] + q[2] + 4 && a + tw + 4 > q[0] && Math.abs(b - q[1]) < 18)) || spots[0];
+    put.push([s0[0], s0[1], tw]);
+    ct.lineWidth = 5; ct.strokeStyle = '#fff'; ct.strokeText(s, s0[0], s0[1]); ct.fillStyle = INK; ct.fillText(s, s0[0], s0[1]);
+  }
+}
+const track = (a, b, col, lw, dash) => { ct.setLineDash(dash || []); shape(ct, over, { type: 'LineString', coordinates: [a, b] }, null, col, lw); ct.setLineDash([]); };
+function course(a, brg, km) { // Weg als dichte Punktfolge, damit auch lange Strecken stimmen
+  const c = []; for (let s = 0; s < km; s += 150) c.push(G.go(a, brg, s)); c.push(G.go(a, brg, km));
+  ct.lineCap = 'round'; const l = { type: 'LineString', coordinates: c };
+  shape(ct, over, l, null, '#fff', 7); shape(ct, over, l, null, HOT, 4); return c.at(-1);
+}
+function drawTop() {
+  ct.clearRect(0, 0, w, h); labels = [];
+  if (!g) return;
+  const d = day(), k = kind(), show = g.show || ended(), a = show ? g.ans[g.at] : g.cur;
+  if (k === 'lat' && show) {
+    for (const i of d.lat) { const la = P(i)[1]; shape(ct, over, d3.geoCircle().center([0, 90]).radius(90 - la).precision(2)(), null, HOT, 1.6); }
+    for (const i of d.lat) dot(P(i), HOT, nm(i));
+  }
+  if (k === 'pin') { if (show) { track(a, P(d.pin), INK, 2, [5, 5]); dot(P(d.pin), HOT, nm(d.pin)); } if (a) dot(a, SUN); }
+  if (k === 'ray') {
+    if (show) { const e = course(P(d.ray.i), d.ray.b, d.ray.km * grow); if (grow === 1) { track(a, d.ray.q, INK, 2, [5, 5]); dot(e, HOT, land(d.ray.l)); } }
+    dot(P(d.ray.i), '#fff', nm(d.ray.i)); if (a) dot(a, SUN);
+  }
+  if (k === 'fly') {
+    const A = P(d.fly.a), B = P(d.fly.b);
+    if (show) course(A, G.bearing(A, B), G.dist(A, B) * grow);
+    dot(A, '#fff', nm(d.fly.a)); dot(B, '#fff', nm(d.fly.b));
+  }
+  if (k === 'fix') {
+    if (show) {
+      d.fix.refs.forEach((r, i) => { shape(ct, over, d3.geoCircle().center(P(r)).radius(d.fix.km[i] * grow / G.R * 180 / Math.PI).precision(2)(), null, HOT, 2); dot(P(r), '#fff', nm(r), 5); });
+      if (grow === 1) { track(a, P(d.fix.t), INK, 2, [5, 5]); dot(P(d.fix.t), HOT, nm(d.fix.t)); }
+    }
+    if (a) dot(a, SUN);
+  }
+  putLabels();
+}
+function draw() { if (!raf) raf = requestAnimationFrame(() => { raf = 0; if (W && w) { drawMap(); drawTop(); } }); }
+function touch() { moving = true; clearTimeout(settle); settle = setTimeout(() => { moving = false; draw(); }, 160); draw(); }
+const clampView = () => { view.la = Math.max(-90, Math.min(90, view.la)); view.lo = ((view.lo + 540) % 360 + 360) % 360 - 180; view.z = Math.max(1, Math.min(14, view.z)); };
+function flyTo(p, z = 1, ms = 800) {
+  const run = ++flying, a = { ...view }, dl = ((p[0] - a.lo + 540) % 360 + 360) % 360 - 180, t0 = performance.now();
+  if (calm.matches) ms = 1;
+  const step = now => { if (run !== flying) return; const k = Math.min(1, Math.max(0, (now - t0) / ms)), e = k * k * (3 - 2 * k);
+    view.lo = a.lo + dl * e; view.la = a.la + (p[1] - a.la) * e; view.z = a.z + (z - a.z) * e; clampView(); touch(); if (k < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+let growing = 0;
+function animate(ms) {
+  const run = ++growing; if (calm.matches) { grow = 1; draw(); return; }
+  grow = 0; const t0 = performance.now() + 500;
+  const step = now => { if (run !== growing) return; grow = Math.max(0, Math.min(1, (now - t0) / ms)); if (W && !raf) drawTop(); if (grow < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+function place(x, y) {
+  if (!g || g.show || ended() || !['pin', 'ray', 'fix'].includes(kind())) return;
+  if (Math.hypot(x - w / 2, y - h / 2) > base * view.z) return;
+  const p = proj.invert([x, y]); if (!p || isNaN(p[0])) return;
+  g.cur = p.map(v => +v.toFixed(3)); draw(); const b = $('ok'); if (b) { b.disabled = false; b.textContent = t.ok; }
+}
+const fingers = new Map(); let far = 0, gap = 0;
+const local = e => { const r = box.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+const spread = () => { const [a, b] = [...fingers.values()]; return Math.hypot(a[0] - b[0], a[1] - b[1]); };
+box.addEventListener('pointerdown', e => {
+  if (e.target.closest('#zoom')) return;
+  flying++; box.setPointerCapture(e.pointerId); if (!fingers.size) far = 0; fingers.set(e.pointerId, local(e)); if (fingers.size === 2) { gap = spread(); far = 99; }
+});
+box.addEventListener('pointermove', e => {
+  const o = fingers.get(e.pointerId); if (!o) return;
+  const p = local(e), dx = p[0] - o[0], dy = p[1] - o[1];
+  if (fingers.size === 1) { far += Math.hypot(dx, dy); if (far < 6) return; }
+  fingers.set(e.pointerId, p);
+  if (fingers.size === 2) { const s = spread(); if (gap) view.z *= s / gap; gap = s; }
+  const k = 57.3 / (base * view.z) / fingers.size;
+  view.lo -= dx * k / Math.max(.35, Math.cos(view.la * Math.PI / 180)); view.la += dy * k; clampView(); touch();
+});
+const lift = e => { if (!fingers.has(e.pointerId)) return; fingers.delete(e.pointerId); gap = 0; if (e.type === 'pointerup' && far < 6 && !fingers.size) place(...local(e)); };
+box.addEventListener('pointerup', lift); box.addEventListener('pointercancel', lift);
+box.addEventListener('wheel', e => { e.preventDefault(); flying++; view.z *= Math.exp(-e.deltaY * .0016); clampView(); touch(); }, { passive: false });
+const zoom = f => flyTo([view.lo, view.la], Math.max(1, Math.min(14, view.z * f)), 220);
+$('zi').onclick = () => zoom(1.7); $('zo').onclick = () => zoom(1 / 1.7);
+box.addEventListener('keydown', e => {
+  if (e.target !== box) return;
+  const s = 6 / view.z, m = { ArrowLeft: [-s, 0], ArrowRight: [s, 0], ArrowUp: [0, s], ArrowDown: [0, -s] }[e.key];
+  if (m) { e.preventDefault(); flying++; view.lo += m[0]; view.la += m[1]; clampView(); touch(); }
+  else if (e.key === '+') zoom(1.5); else if (e.key === '-') zoom(1 / 1.5); else if (e.key === 'Enter') place(w / 2, h / 2);
+});
 
 /* ---------- Anzeige ---------- */
+const wind = b => t.wind[Math.round(b / 45) % 8];
+const rose = b => `<svg viewBox="-50 -50 100 100" aria-hidden="true"><circle r="47" fill="#0b2d96"/>${[...Array(36)].map((_, i) => `<path d="M0 -46V${i % 9 ? -42 : -38}" stroke="#fff" stroke-width="${i % 9 ? 1 : 2.5}" transform="rotate(${i * 10})"/>`).join('')}${t.comp.map((c, i) => `<text x="${[0, 29, 0, -29][i]}" y="${[-25, 4.5, 34, 4.5][i]}" fill="#fff" font-size="13" font-weight="700" text-anchor="middle">${c}</text>`).join('')}<g transform="rotate(${b})"><path d="M0 -45L7 -28H2.5V14H-2.5V-28H-7Z" fill="#ffe14d"/></g></svg>`;
 function ui() {
-  const p = P(), r = R(), marks = r.over ? E.answer(p) : p.kids.map((_, i) => r.marks[i] || 0);
   document.documentElement.lang = L;
-  $('name').textContent = t.name; $('bStats').textContent = t.stats; $('bHelp').textContent = t.help;
+  $('bStats').textContent = t.stats; $('bHelp').textContent = t.help; box.setAttribute('aria-label', t.globe); $('zi').setAttribute('aria-label', t.zi); $('zo').setAttribute('aria-label', t.zo);
+  if (!D || !g) return;
   $('day').textContent = g.mode === 'd' ? '#' + g.no : t.practice;
-  $('tabs').innerHTML = t.lv.map((n, i) => `<button data-l="${i}" aria-pressed="${i === g.lvl}">${n}<span>${cks(g.rounds[i].over === 2 ? 0 : g.rounds[i].lives)}</span></button>`).join('');
-  $('rule').textContent = t.rule(p.lie);
-  $('jar').innerHTML = jar(r.over === 2 ? 0 : r.lives); $('jar').setAttribute('aria-label', t.jar(r.lives));
-  $('kids').style.setProperty('--cols', p.n === 6 ? 3 : 4);
-  const has = document.activeElement?.dataset?.k;
-  $('kids').innerHTML = p.kids.map((k, i) => `<button class="kid m${marks[i]}" data-k="${i}" ${r.over ? 'disabled' : ''}>${face(k, p.groups[0] >> i & 1, p.groups[1] >> i & 1, marks[i])}<span class="who">${nm(i)}<small>${t.mark[marks[i]]}</small></span><q>${say(p, i)}</q></button>`).join('');
-  if (has !== undefined) $('kids').children[has]?.focus({ preventScroll: true });
-  $('home').hidden = g.mode === 'd' || !!r.over; $('home').textContent = t.back;
-  $('bar').hidden = !!r.over; $('res').hidden = !r.over;
-  if (r.over) return result();
-  const open = marks.filter(m => !m).length, liars = marks.filter(m => m > 1).length, ready = !open && marks.includes(3) && liars === p.lie;
-  $('check').disabled = !ready;
-  $('check').textContent = open ? t.open(open) : liars !== p.lie ? t.count(liars, p.lie) : !marks.includes(3) ? t.who : t.check;
-  $('tip').textContent = t.tip; $('tip').disabled = r.lives < 2;
-  $('msg').hidden = !note; $('txt').textContent = note;
+  $('seg').innerHTML = GAMES.map((_, i) => `<i class="${i === g.at && !ended() ? 'now' : ''}">${i < g.ans.length ? `<b style="width:${points(i) / 10}%"></b>` : ''}</i>`).join('');
+  $('seg').setAttribute('aria-label', `${g.ans.length} / 5`);
+  $('ask').hidden = ended();
+  if (ended()) { finale(); return draw(); }
+  const d = day(), k = kind();
+  $('title').textContent = t.names[k];
+  $('text').textContent = k === 'pin' ? t.ask.pin(nm(d.pin)) : k === 'ray' ? t.ask.ray(nm(d.ray.i)) : k === 'fly' ? t.ask.fly(nm(d.fly.a), nm(d.fly.b)) : t.ask[k]();
+  if (g.show) reveal(); else input();
+  draw();
 }
-function result() {
-  const p = P(), r = R(), d = g.mode === 'd', nx = g.rounds.findIndex(x => !x.over), all = nx < 0;
-  const steps = E.explain(p).map(stepText).filter(Boolean);
-  const main = !all ? `<button class="go" id="go">${t.go(t.lv[nx])}</button>` : d ? `<button class="go" id="share">${t.share}</button><button class="line" id="train">${t.train}</button>` : `<button class="go" id="train">${t.again}</button>`;
-  $('res').innerHTML = `<div class="cookies">${cks(r.over === 1 ? r.lives : 0)}</div><div class="big">${r.over === 1 ? t.win[r.lives] : t.lose}</div>
-    <p id="line" role="status">${t.guilty(nm(p.t))}${all && d ? ' ' + t.total(total(), time(total('sec'))) + '.' : ''}</p>
-    <div class="acts even">${main}</div>${d ? '' : `<div class="acts even"><button class="line" id="back">${t.back}</button></div>`}
-    ${d ? '<p id="next"></p>' : ''}<details id="why"><summary>${t.why}</summary><ol>${steps.map(s => `<li>${s}</li>`).join('')}</ol></details>`;
-  const on = (id, f) => { if ($(id)) $(id).onclick = f; };
-  on('go', () => level(nx)); on('share', share); on('train', train); on('back', () => daily());
+const refLine = () => { const f = n => D.places.findIndex(p => p[1] === n), a = f('Berlin'), b = f('New York'); return t.ref(nm(a), nm(b), num(Math.round(G.dist(P(a), P(b)) / 10) * 10)); };
+function input() {
+  const d = day(), k = kind(), c = g.cur; let html = '', ready = !!c, label = ready ? t.ok : t.set;
+  if (k === 'lat') {
+    const o = c || []; ready = o.length === 5; label = ready ? t.ok : t.more(5 - o.length);
+    html = `<div class="rows">${d.lat.map(i => { const n = o.indexOf(i); return `<button data-v="${i}" class="${n < 0 ? '' : 'on'}"><span class="n">${n < 0 ? '' : n + 1}</span>${nm(i)}</button>`; }).join('')}</div>`;
+  }
+  if (k === 'fly') {
+    const o = c || []; ready = o.length > 0; label = ready ? t.chosen(o.length) : t.choose;
+    html = `<p class="note">${t.own}</p><div class="chips">${d.fly.opt.map(i => `<button data-v="${i}" aria-pressed="${o.includes(i)}">${land(i)}</button>`).join('')}</div>`;
+  }
+  if (k === 'ray') html = `<div class="course">${rose(d.ray.b)}<p><b>${t.course} ${d.ray.b}°</b><br>${wind(d.ray.b)}</p></div>`;
+  if (k === 'fix') html = `<div class="three">${d.fix.refs.map((r, i) => `<div><b>${num(d.fix.km[i])} km</b>${nm(r)}</div>`).join('')}</div><p class="note">${refLine()}</p>`;
+  const had = document.activeElement?.dataset?.v;
+  $('panel').innerHTML = html + `<button class="go" id="ok" ${ready ? '' : 'disabled'}>${label}</button>`;
+  if (had) $('panel').querySelector(`[data-v="${had}"]`)?.focus();
+  $('ok').onclick = lock;
+}
+$('panel').addEventListener('click', e => {
+  const b = e.target.closest('[data-v]'); if (!b || g.show || ended()) return;
+  const v = +b.dataset.v, o = g.cur || []; g.cur = o.includes(v) ? o.filter(x => x !== v) : [...o, v]; input();
+});
+function lock() {
+  if (!g.cur || g.show) return;
+  if (kind() === 'lat' && g.cur.length < 5) return;
+  g.ans.push(g.cur); g.cur = null; g.show = true;
+  if (g.mode === 'd' && g.ans.length === 5 && mem.stats.last < g.no) {
+    const s = mem.stats, n = total();
+    s.streak = s.last === g.no - 1 ? s.streak + 1 : 1; s.last = g.no; s.played++; s.sum += n; s.best = Math.max(s.best, n);
+    g.ans.forEach((_, i) => { s.per[i] += points(i); });
+  }
+  save(); ui(); aim(); $('ok')?.focus({ preventScroll: true });
+}
+const mid = (a, b) => G.go(a, G.bearing(a, b), G.dist(a, b) / 2);
+function aim() { // Blick auf die Auflösung
+  const d = day(), k = kind(), a = g.ans[g.at], fit = km => Math.max(1, Math.min(6, 7000 / Math.max(km, 1)));
+  if (k === 'lat') { const n = [...d.lat].sort((x, y) => P(y)[1] - P(x)[1])[0]; grow = 1; flyTo([P(n)[0], Math.max(-35, Math.min(35, P(n)[1]))]); }
+  if (k === 'pin') { grow = 1; flyTo(mid(a, P(d.pin)), fit(G.dist(a, P(d.pin)))); }
+  if (k === 'ray') { flyTo(G.go(P(d.ray.i), d.ray.b, d.ray.km / 2), Math.min(2.2, fit(d.ray.km))); animate(1500); }
+  if (k === 'fly') { const A = P(d.fly.a), B = P(d.fly.b); flyTo(mid(A, B), Math.min(2.2, fit(G.dist(A, B)))); animate(1500); }
+  if (k === 'fix') { flyTo(P(d.fix.t), 1); animate(1100); }
+}
+function detail() {
+  const d = day(), k = kind(), a = g.ans[g.at];
+  if (k === 'lat') { const right = [...d.lat].sort((x, y) => P(y)[1] - P(x)[1]);
+    return `<p class="fact">${t.fLat}</p><ol class="rows">${right.map((i, n) => `<li class="${a[n] === i ? 'good' : 'off'}"><span class="n">${a.indexOf(i) + 1}</span>${nm(i)}<em>${Math.abs(P(i)[1]).toLocaleString(L, { minimumFractionDigits: 1, maximumFractionDigits: 1 })}° ${P(i)[1] < 0 ? t.S : t.N}</em></li>`).join('')}</ol>`; }
+  if (k === 'fly') { const r = d.fly.right, bad = a.filter(x => !r.includes(x));
+    return `<p class="fact">${t.fFly(a.length - bad.length, r.length, bad.length)}</p><div class="chips">${r.map(i => `<span class="${a.includes(i) ? 'hit' : 'miss'}">${land(i)}</span>`).join('')}${bad.map(i => `<span class="bad">${land(i)}</span>`).join('')}</div>`; }
+  const to = k === 'pin' ? P(d.pin) : k === 'ray' ? d.ray.q : P(d.fix.t);
+  const x = k === 'pin' ? t.fPin(nm(d.pin), land(D.places[d.pin][4])) : k === 'ray' ? t.fRay(land(d.ray.l), num(d.ray.km)) : t.fFix(nm(d.fix.t), land(D.places[d.fix.t][4]));
+  return `<p class="fact">${t.off(num(G.dist(a, to)), x)}</p>`;
+}
+function reveal() {
+  $('panel').innerHTML = `<p class="score"><span class="big">${num(points(g.at))}</span>${t.pts}</p>${detail()}<button class="go" id="ok">${g.at === 4 ? t.sum : t.next}</button>`;
+  $('ok').onclick = () => {
+    g.show = false; g.cur = null; growing++; grow = 1;
+    if (g.at < 4) { g.at++; startView(); } else aim();
+    ui(); scrollTo(0, 0);
+  };
+}
+function startView() { // Startblick verrät nichts über die Antwort
+  const d = day(), k = kind();
+  if (k === 'ray') flyTo(P(d.ray.i)); else if (k === 'fly') flyTo(mid(P(d.fly.a), P(d.fly.b))); else flyTo([10, 20]);
+}
+function finale() {
+  const n = total(), r = n >= 4500 ? 4 : n >= 3500 ? 3 : n >= 2300 ? 2 : n >= 1200 ? 1 : 0, dly = g.mode === 'd';
+  $('panel').innerHTML = `<div class="end"><p class="score"><span class="big">${num(n)}</span>${t.of}</p><h2>${t.rank[r]}</h2>
+    <p class="note" id="line" role="status">${t.again2}</p>
+    <div class="rows">${GAMES.map((k, i) => `<button data-r="${i}" class="${i === g.at ? 'on' : ''}">${t.names[k]}<span class="bar"><i style="width:${points(i) / 10}%"></i></span><b>${num(points(i))}</b></button>`).join('')}</div>
+    <div class="two">${dly ? `<button class="go" id="share">${t.share}</button><button class="line" id="train">${t.train}</button>` : `<button class="go" id="train">${t.again}</button><button class="line" id="back">${t.back}</button>`}</div>${dly ? '<p id="next"></p>' : ''}</div>`;
+  for (const b of $('panel').querySelectorAll('[data-r]')) b.onclick = () => { g.at = +b.dataset.r; ui(); aim(); };
+  $('train').onclick = () => load('p', Math.floor(Math.random() * (D.days.length - 365)));
+  if (dly) $('share').onclick = share; else $('back').onclick = daily;
   tick();
 }
-function finish(over) {
-  const r = R(); r.over = over; note = '';
-  if (g.mode === 'd' && allDone() && mem.stats.last < g.no) {
-    const s = mem.stats;
-    s.streak = s.last === g.no - 1 ? s.streak + 1 : 1; s.max = Math.max(s.max, s.streak);
-    s.last = g.no; s.played++; s.sum += total();
-  }
-  save(); ui();
-  $('res').scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
-}
-function shake() { const k = $('kids'); k.classList.remove('shake'); void k.offsetWidth; k.classList.add('shake'); }
-
-/* ---------- Aktionen ---------- */
-$('kids').onclick = e => {
-  const b = e.target.closest('.kid'), r = R();
-  if (!b || r.over) return;
-  const i = +b.dataset.k, m = ((r.marks[i] || 0) + 1) % 4;
-  if (m === 3) for (let j = 0; j < P().n; j++) if (r.marks[j] === 3) r.marks[j] = 2; // nur ein Kind war's
-  r.marks[i] = m; if (!keep) note = ''; save(); ui();
-};
-$('check').onclick = () => {
-  const p = P(), r = R();
-  if (E.answer(p).every((a, i) => a === r.marks[i])) return finish(1);
-  r.lives--; shake();
-  if (!r.lives) return finish(2);
-  note = t.wrong; keep = false; save(); ui();
-};
-$('tip').onclick = () => {
-  const p = P(), r = R(), a = E.answer(p), m = a.map((_, i) => r.marks[i] || 0);
-  if (r.lives < 2) return;
-  r.lives--;
-  const bad = m.findIndex((x, i) => x && (x === 1) !== (a[i] === 1) || x === 3 && a[i] !== 3);
-  const h = bad < 0 && E.hint(p, m, r.T);
-  if (h) r.T = h.to.T;
-  keep = true;
-  note = bad >= 0 ? t.look(nm(bad)) : h ? stepText(h) : t.ok;
-  save(); ui();
-};
-$('shut').onclick = () => { note = ''; ui(); };
-$('home').onclick = () => daily();
-$('tabs').onclick = e => { const b = e.target.closest('button'); if (b) level(+b.dataset.l); };
-function level(l) { g.lvl = l; note = ''; save(); ui(); scrollTo(0, 0); }
-function load(mode, no, d) {
-  const ok = d && Array.isArray(d.rounds) && d.rounds.length === 3;
-  g = { mode, no, lvl: ok ? d.lvl | 0 : 0, rounds: ok ? d.rounds : [blank(), blank(), blank()], puz: [] };
-  note = ''; ui();
-}
-const daily = extra => { const no = today(); load('d', no, mem.daily && mem.daily.no === no ? mem.daily : extra); scrollTo(0, 0); };
-const train = () => { const l = g.mode === 'p' ? g.lvl : 2; load('p', Math.floor(Math.random() * 1e9)); level(l); };
-
 async function share() {
   const own = self === top && location.protocol === 'https:' ? '\n' + location.origin + location.pathname : ''; // Link erst auf eigener Adresse
-  const text = `${t.name} #${g.no}\n${g.rounds.map((r, i) => { const n = r.over === 1 ? r.lives : 0; return '🍪'.repeat(n) + '⬜'.repeat(3 - n) + ' ' + t.lv[i]; }).join('\n')}\n⏱ ${time(total('sec'))}${own}`;
-  if (own && navigator.share && matchMedia('(pointer:coarse)').matches) {
-    try { await navigator.share({ text }); return; } catch (e) { if (e.name === 'AbortError') return; }
-  }
-  const line = $('line');
-  try { await navigator.clipboard.writeText(text); line.textContent = t.copied; }
-  catch { line.style.whiteSpace = 'pre-line'; line.style.userSelect = 'text'; line.textContent = t.manual + '\n' + text; }
+  const sq = g.ans.map((_, i) => { const p = points(i); return p >= 900 ? '🟩' : p >= 600 ? '🟨' : p >= 300 ? '🟧' : '🟥'; }).join('');
+  const text = `Azimut #${g.no} 🌍 ${num(total())}/${num(5000)}\n${sq}${own}`, el = $('line');
+  if (own && navigator.share && matchMedia('(pointer:coarse)').matches) { try { await navigator.share({ text }); return; } catch (e) { if (e.name === 'AbortError') return; } }
+  try { await navigator.clipboard.writeText(text); el.textContent = t.copied; }
+  catch { el.style.whiteSpace = 'pre-line'; el.style.userSelect = 'text'; el.textContent = t.manual + '\n' + text; }
 }
-function tick(step) {
-  if (!g) return;
-  if (step && !document.hidden && !R().over && !document.querySelector('dialog[open]')) { R().sec++; if (R().sec % 5 === 0) save(); }
-  if (g.mode !== 'd') return;
+function tick() {
+  if (!g || g.mode !== 'd') return;
   const now = new Date(), fresh = today() !== g.no, el = $('next');
-  if (fresh && g.rounds.every(r => !r.over && r.lives === LIVES && !r.marks.some(Boolean))) return daily();
+  if (fresh && !g.ans.length && !g.cur) return daily();
   if (!el) return;
   if (fresh) { if (!el.firstElementChild) { el.innerHTML = `<button class="line" id="new">${t.fresh}</button>`; $('new').onclick = () => daily(); } return; }
   const s = Math.max(0, Math.round((new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1) - now) / 1000));
-  el.textContent = t.next([s / 3600, s / 60 % 60, s % 60].map(x => String(Math.floor(x)).padStart(2, '0')).join(':'));
+  el.textContent = t.nextIn([s / 3600, s / 60 % 60, s % 60].map(x => String(Math.floor(x)).padStart(2, '0')).join(':'));
 }
+function load(mode, no, d) {
+  const ans = d && Array.isArray(d.ans) ? d.ans.slice(0, 5) : [];
+  growing++; grow = 1;
+  g = { mode, no, ans, at: Math.min(4, ans.length), show: false, cur: ans.length < 5 && d && d.cur || null };
+  if (ended()) aim(); else startView();
+  ui(); scrollTo(0, 0);
+}
+const daily = d => { const no = today(), m = mem.daily && mem.daily.no === no ? mem.daily : null; load('d', no, m ? { ans: m.ans, cur: d && d.cur } : d && d.ans ? d : null); };
+
 function help() {
-  const li = t.rules.map(r => `<li>${r}</li>`);
-  $('dHelp').innerHTML = `<h2>${t.help}</h2><ul>${li.slice(0, 4).join('')}</ul><div class="three">${[1, 2, 3].map(m => `<span>${face(1, 0, 0, m)}${t.mark[m]}</span>`).join('')}</div><ul>${li[4]}</ul>
-    <form method="dialog"><button class="go">${t.close}</button></form><div class="acts even"><button id="lang" class="line" lang="${L === 'de' ? 'en' : 'de'}">${t.other}</button></div>`;
-  $('lang').onclick = () => { L = L === 'de' ? 'en' : 'de'; t = T[L]; mem.lang = L; note = ''; save(); ui(); help(); };
+  $('dHelp').innerHTML = `<h2>${t.help}</h2><ul>${t.rules.map(r => `<li>${r}</li>`).join('')}</ul><p>${t.src}</p><form method="dialog"><button class="go">${t.close}</button></form><button id="lang" class="line" lang="${L === 'de' ? 'en' : 'de'}">${t.other}</button>`;
+  $('lang').onclick = () => { L = L === 'de' ? 'en' : 'de'; t = T[L]; mem.lang = L; save(); ui(); help(); };
   if (!$('dHelp').open) $('dHelp').showModal();
 }
 $('bHelp').onclick = help;
 $('bStats').onclick = () => {
-  const s = mem.stats, v = [s.played, s.played ? (s.sum / s.played).toLocaleString(L, { maximumFractionDigits: 1 }) : '–', s.last >= today() - 1 ? s.streak : 0, s.max];
-  $('dStats').innerHTML = `<h2>${t.stats}</h2><dl>${v.map((x, i) => `<div><dt>${t.st[i]}</dt><dd>${x}</dd></div>`).join('')}</dl><form method="dialog"><button class="go">${t.close}</button></form>`;
+  const s = mem.stats, n = Math.max(1, s.played), v = [s.played, s.played ? num(s.sum / n) : '–', s.played ? num(s.best) : '–', s.last >= today() - 1 ? s.streak : 0];
+  $('dStats').innerHTML = `<h2>${t.stats}</h2><dl>${v.map((x, i) => `<div><dt>${t.st[i]}</dt><dd>${x}</dd></div>`).join('')}</dl><p>${t.per}</p><div id="avs">${GAMES.map((k, i) => `<div class="av">${t.names[k]}<span class="bar"><i style="width:${s.per[i] / n / 10}%"></i></span><b>${s.played ? num(s.per[i] / n) : '–'}</b></div>`).join('')}</div><form method="dialog"><button class="go">${t.close}</button></form>`;
   $('dStats').showModal();
 };
 for (const d of document.querySelectorAll('dialog')) d.addEventListener('click', e => { if (e.target === d) d.close(); });
-setInterval(() => tick(1), 1000);
+const ro = new ResizeObserver(size); ro.observe(box);
+document.fonts?.ready.then(draw);
+setInterval(tick, 1000);
 
+ui();
 const hot = window.claude && window.claude.hot;
-if (hot && hot.snapshot) hot.snapshot(() => ({ mode: g.mode, no: g.no, lvl: g.lvl, rounds: g.rounds }));
-const start = d => {
-  if (d && d.mode === 'p') load('p', d.no, d); else daily(d && d.no === today() ? d : null);
-  if (!mem.seen) { mem.seen = 1; save(); help(); }
-};
-if (hot && hot.ready) hot.ready(start); else start(hot && hot.data);
+if (hot && hot.snapshot) hot.snapshot(() => g && { mode: g.mode, no: g.no, ans: g.ans, cur: g.cur });
+const get = f => fetch(f).then(r => { if (!r.ok) throw Error(f); return r.json(); });
+Promise.all([get('data/world.json'), get('data/puzzles.json')]).then(([m, p]) => {
+  D = p; W = { hi: prep(m.hi), lo: prep(m.lo), by: {} };
+  for (const x of m.hi.objects.c.geometries) W.by[x.id] = topojson.feature(m.hi, x).geometry;
+  const start = d => { size(); if (d && d.mode === 'p') load('p', d.no, d); else daily(d && d.no === today() ? d : null); };
+  if (hot && hot.ready) hot.ready(start); else start(hot && hot.data);
+}).catch(e => { console.error(e); $('panel').innerHTML = `<p>${t.err}</p>`; });
 }
 </script>
 </body>
